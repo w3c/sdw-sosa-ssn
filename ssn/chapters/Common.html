@@ -1433,13 +1433,6 @@
                 The result of an actuation or observation may be a geometry.
                 See <a href="#ModelLocation">Location and Geometry</a> for patterns to describe this.
             </p>
-            <p class="warning">
-                Where a complex value is encoded as a literal, the processing environment must be configured to support
-                the specific literal format.
-                For example, geometries encoded as [[GeoSPARQL]] literals, or quantities encoded as [[CDT]] literals,
-                should only be used in cases where such a configuration is available, or where the value is to be passed
-                through unchanged.
-            </p>
             <dl>
                 <dt>Note</dt>
                 <dd>
@@ -1447,15 +1440,6 @@
                     <a href="https://www.w3.org/TR/owl2-primer/#Datatypes">DatatypeProperty</a> provides an
                     alternative to hasResult, to be used only if the execution result can be expressed as a
                     <a href="https://www.w3.org/TR/rdf-schema/#ch_literal">Literal</a>
-                </dd>
-                <dt>Example</dt>
-                <dd>
-                    <pre class="turtle">
-            "89"^^xsd:integer
-            "true"^^xsd:boolean
-            "23.5 Cel"^^cdt:ucum
-            "Point (145.042316 -37.919134)"^^geo:wktLiteral
-            </pre>
                 </dd>
                 <dt>is</dt>
                 <dd>
@@ -1470,8 +1454,24 @@
                 <dd>
                     <a href="http://www.w3.org/ns/sosa/common/">http://www.w3.org/ns/sosa/common/</a>
                 </dd>
+                <dt>Example</dt>
+                <dd>
+                    <pre class="turtle">
+                    "89"^^xsd:integer
+                    "true"^^xsd:boolean
+                    "23.5 Cel"^^cdt:ucum
+                    "Point (145.042316 -37.919134)"^^geo:wktLiteral
+                    </pre>
+                </dd>
             </dl>
-
+            <p class="warning">
+                Where a complex value is encoded as a literal, the processing environment must be configured to support
+                the specific literal format.
+                For example, geometries encoded as [[GeoSPARQL]] literals, or quantities encoded as [[?CDT]] literals,
+                should only be used in cases where such a configuration is available, or where the value is to be passed
+                through unchanged.
+            </p>
+        
             <div class="buttonpanel">
                 <span class="back">[<a href="#Common-overview">Back to module overview</a>]</span>
                 <span class="back">[<a href="#Overview">Back to top</a>]</span>
