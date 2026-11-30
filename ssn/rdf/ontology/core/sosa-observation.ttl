@@ -60,7 +60,7 @@ sosa:Observation
   """@en ;
   skos:note """
   When the feature of interest cannot be observed directly, a sample of it might be used in Observations as a proxy for it. In such case, the Sample is the proximate Feature of Interest of the Observation, while the (ultimate) Feature of Interest of the act of Sampling (i.e., the entity that the Sample is ultimately 'isSampleOf') is the ultimate Feature of Interest of the Observation.
-  """ ;
+  """@en ;
   skos:scopeNote """
   An Observation primarily concerns a single Property of a single FeatureOfInterest. 
   Observations of multiple properties, or other combinations of Observations, may be described in an ObservationCollection. 
@@ -96,7 +96,7 @@ sosa:ObservationCollection
   """@en ;
   skos:note """The members of a collection do not necessarily share a common value for any property. """@en ;
   skos:note """The results of collections of observations are often packaged in a 'data cube' whose axes define the
-      range of properties of the set of observations.""" ;
+      range of properties of the set of observations."""@en ;
   skos:note """An instance of ObservationCollection represents a container for a set of data derived from observations.
   This broadly corresponds with the class Dataset from DCAT."""@en ;
   rdfs:isDefinedBy sosa-obs: .
@@ -129,7 +129,7 @@ sosa:Sensor
   A Sensor responds to a Stimulus, e.g., a change in the environment, or input data composed from the results of prior Observations.
   """@en ;
   skos:example "Accelerometers, gyroscopes, barometers, magnetometers, and so forth are Sensors that are typically mounted on a modern smartphone (which acts as Host or Platform). Other examples of Sensors include the human eyes."@en ;
-  skos:note "The UML class 'Observer' from ISO 19156:2023 is implemented in SOSA by the OWL/RDFS class 'Sensor'. The class name 'Sensor' is preferred for backward compatibility with existing SOSA deployments. " ;
+  skos:note "The UML class 'Observer' from ISO 19156:2023 is implemented in SOSA by the OWL/RDFS class 'Sensor'. The class name 'Sensor' is preferred for backward compatibility with existing SOSA deployments. "@en ;
   rdfs:isDefinedBy sosa-obs: .
 
 sosa:Stimulus 
@@ -237,7 +237,7 @@ sosa:observationRelatedTo
   skos:definition """
   relation from an Observation or ObservationCollection to another Execution or ExecutionCollection
   """@en ;
-  skos:scopeNote "This general relationship complements the specific predicates outbound from Observation. It is particularly useful to relate Observations (and collections) to other Executions (and collections)" ;
+  skos:scopeNote "This general relationship complements the specific predicates outbound from Observation. It is particularly useful to relate Observations (and collections) to other Executions (and collections)"@en ;
   schema:domainIncludes sosa:Observation ;
   schema:domainIncludes sosa:ObservationCollection ;
   schema:rangeIncludes sosa:Execution ;
@@ -285,7 +285,7 @@ sosa:originated
 
 sosa:qualityOf 
   a owl:ObjectProperty ;
-  rdfs:label "quality of" ;
+  rdfs:label "quality of"@en ;
   skos:definition """
   link from a quality description to an Observation or ObservationCollection which that quality description relates to
   """@en ;
@@ -300,7 +300,7 @@ sosa:relatedObservation
   skos:definition """
   relation from an Execution or ExecutionCollection to an Observation or ObservationCollection
   """@en ;
-  skos:scopeNote "This general relationship complements the specific predicates inbound to Observation. It is particularly useful to relate Observations (and collections) to other Executions (and collections)" ;
+  skos:scopeNote "This general relationship complements the specific predicates inbound to Observation. It is particularly useful to relate Observations (and collections) to other Executions (and collections)"@en ;
   schema:domainIncludes sosa:Execution ;
   schema:domainIncludes sosa:ExecutionCollection ;
   schema:rangeIncludes sosa:Observation ;
@@ -310,7 +310,7 @@ sosa:relatedObservation
 
 sosa:resultQuality 
   a owl:ObjectProperty ;
-  rdfs:label "observation result quality" ;
+  rdfs:label "observation result quality"@en ;
   skos:definition """
   relation from an Observation or ObservationCollection to some information pertaining to the quality of that result
   """@en ;
@@ -319,8 +319,8 @@ sosa:resultQuality
   """@en ; 
   skos:note  """
   The quality of a result can be assessed following the procedures in the ISO 19157 series.
-  """ ;
-  skos:note  """dqv:hasQualityMeasurement from the Data Quality Vocabulary is equivalent""" ;
+  """@en ;
+  skos:note  """dqv:hasQualityMeasurement from the Data Quality Vocabulary is equivalent"""@en ;
   schema:domainIncludes sosa:Observation ;
   schema:domainIncludes sosa:ObservationCollection ;
   owl:inverseOf sosa:qualityOf ;

@@ -42,7 +42,7 @@
 <10/PO202402/21/0001/acmePorterSixPack> a schema:IndividualProduct;
     rdfs:subClassOf <acmePorterSixPack>;
     gs1:packaging <0001/ProductPackaging>;
-    gs1:hasBatchLotNumber "PO202402" ;
+    gs1:hasBatchLotNumber "PO202402"@en ;
     gs1:hasSerialNumber "0001" .
 
 <0001/ProductPackaging> a gs1:PackagingDetails, sosa:FeatureOfInterest ;  
@@ -54,11 +54,11 @@
     rel:own <acmeBreweryCo> ; # Sensor may be returned.
     rdfs:label "InkBird Sensor that Alice bought to track beer storage."@en ;
     sosa:hasSubSystem <12345/HumiditySensor>, <12345/TemperatureSensor> ;
-    gs1:hasSerialNumber "12345" ;
+    gs1:hasSerialNumber "12345"@en ;
     ex:deviceAddress "12:34:56:12:34:56" .
 
 <00001/packingSixPack> a prov:Activity ;
-    rdfs:comment "When Alice packaged Porter bottles into the box, she added an InkBird logger to check that the beer wasn't getting too warm in transit and storage." ;    
+    rdfs:comment "When Alice packaged Porter bottles into the box, she added an InkBird logger to check that the beer wasn't getting too warm in transit and storage."@en ;    
     prov:wasAssociatedWith <alice> ;
     prov:used <12345/someTH2> ;
     prov:used <0001/ProductPackaging> ;
@@ -104,7 +104,7 @@
     ] ;
 .
 <breweryObserver> a prov:Activity ;
-    rdfs:comment "Brewery operating system logging process." ;
+    rdfs:comment "Brewery operating system logging process."@en ;
     prov:atLocation <acmeBreweryCo> ;
     prov:generated <1a/observation> ;
     prov:generated <1b/observation> ;

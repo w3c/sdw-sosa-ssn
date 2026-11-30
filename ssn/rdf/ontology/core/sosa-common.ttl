@@ -341,7 +341,7 @@ sosa:hasFeatureOfInterest
   from an act of Sampling or SamplingCollection to the entity that was sampled;
   or from a Deployment to its target
   """@en ;
-  skos:scopeNote "This is the _proximate_ feature of interest, which may be a proxy entity such as a sample of the _ultimate_ feature of interest. Use `hasUltimateFeatureOfInterest` if the intention is to link to the _ultimate_ feature of interest. " ;
+  skos:scopeNote "This is the _proximate_ feature of interest, which may be a proxy entity such as a sample of the _ultimate_ feature of interest. Use `hasUltimateFeatureOfInterest` if the intention is to link to the _ultimate_ feature of interest. "@en ;
   skos:example "For example, in an Observation of the weight of a person, the FeatureOfInterest is the person and the property is its weight."@en ;
   schema:domainIncludes sosa:Deployment ;
   schema:domainIncludes sosa:Execution ;
@@ -411,9 +411,9 @@ sosa:hasUltimateFeatureOfInterest
   from an act of Sampling or SamplingCollection to the ultimate entity that was sampled;
   or from a Deployment to its ultimate target
   """@en ;
-  skos:scopeNote "This is useful when the proximate feature of interest is a sample of the ultimate feature of interest, directly or transitively." ;
+  skos:scopeNote "This is useful when the proximate feature of interest is a sample of the ultimate feature of interest, directly or transitively."@en ;
   skos:note """should match a property chain something like this but with sosa:isSampleOf*
-      owl:propertyChainAxiom ( sosa:hasFeatureOfInterest sosa:isSampleOf )""" ;
+      owl:propertyChainAxiom ( sosa:hasFeatureOfInterest sosa:isSampleOf )"""@en ;
   schema:domainIncludes sosa:Deployment ;
   schema:domainIncludes sosa:Execution ;
   schema:domainIncludes sosa:ExecutionCollection ;
@@ -571,12 +571,12 @@ sosa:Platform
   a owl:Class ;
   rdfs:subClassOf sosa:Asset ;
   rdfs:label "Platform or Host"@en ;
-  skos:prefLabel "Platform" ;
-  skos:altLabel "Host" ;
+  skos:prefLabel "Platform"@en ;
+  skos:altLabel "Host"@en ;
   skos:definition """
   An Asset that hosts other Assets, particularly Systems (often Sensors), and other Platforms.
   """@en ;
-  skos:scopeNote "The INSPIRE 'Environmental Monitoring Facility' may be implemented using SOSA by the OWL/RDFS class 'Platform'" ;
+  skos:scopeNote "The INSPIRE 'Environmental Monitoring Facility' may be implemented using SOSA by the OWL/RDFS class 'Platform'"@en ;
   dcterms:source <https://inspire.ec.europa.eu/id/document/tg/ef> ;
   skos:example """
   A post, tree, buoy, vehicle, ship, aircraft, satellite, mobile phone, human or animal may act as platforms for (technical or biological) sensors or actuators.
@@ -778,12 +778,12 @@ sosa:systemDeployment
 
 sosa:hasMember 
   a owl:ObjectProperty ;
-  rdfs:label "has member of collection" ;
+  rdfs:label "has member of collection"@en ;
   skos:definition """
   link from a Collection to an Execution or Sample or Collection of these that is part of that Collection
-  """ ;
-  skos:scopeNote "Rules for the consistency of values of properties of collections and properties of their members are given for each collection type" ;
-  skos:editorialNote "Note that there is a single `hasMember` property. OWL or SHACL constraints may limit the range depending on the context of different collection types" ;
+  """@en ;
+  skos:scopeNote "Rules for the consistency of values of properties of collections and properties of their members are given for each collection type"@en ;
+  skos:editorialNote "Note that there is a single `hasMember` property. OWL or SHACL constraints may limit the range depending on the context of different collection types"@en ;
   schema:domainIncludes sosa:ExecutionCollection ;
   schema:rangeIncludes sosa:Execution ;
   schema:rangeIncludes sosa:ExecutionCollection ;
@@ -792,12 +792,12 @@ sosa:hasMember
 
 sosa:isMemberOf 
   a owl:ObjectProperty ;
-  rdfs:label "is member of collection" ;
+  rdfs:label "is member of collection"@en ;
   skos:definition """
   link from an Execution or Sample, or Collection of these, to a Collection which that Execution or Sample or Collection is part of
-  """ ;
-  skos:scopeNote "Rules for the consistency of values of properties of collections and properties of their members are given for each collection type" ;
-  skos:editorialNote "Note that there is a single `isMemberOf` property. OWL or SHACL constraints may limit the range depending on the context of different collection types" ;
+  """@en ;
+  skos:scopeNote "Rules for the consistency of values of properties of collections and properties of their members are given for each collection type"@en ;
+  skos:editorialNote "Note that there is a single `isMemberOf` property. OWL or SHACL constraints may limit the range depending on the context of different collection types"@en ;
   schema:domainIncludes sosa:Execution ; 
   schema:domainIncludes sosa:ExecutionCollection ;
   schema:rangeIncludes sosa:ExecutionCollection ;
