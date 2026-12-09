@@ -6,6 +6,8 @@
 | [`publish_namespace.py`](publish_namespace.py) | Copies the ontology files to the place where `https://www.w3.org/ns/` must serve them, in a checkout of [w3c/ns](https://github.com/w3c/ns), and writes the RDF/XML beside each one. Every destination is derived from the ontology IRI and the version IRI the file declares. Assumes `ns` and this repository sit side by side; pass `--ns-repo` otherwise. |
 | [`all_terms.ldpy`](all_terms.ldpy) | Lists every term SOSA/SSN defines, by kind. With `--dul`, also writes `dul.definitions.md` from a fetched copy of DOLCE+DnS Ultralite. |
 | [`validate.py`](validate.py) | SHACL validation of the ontology and the examples. |
+| [`usage_report.py`](usage_report.py) | Builds the usage report `ssn/usage/index.html` from `ssn/usage/template.html` and the data of `ssn/usage/data/` (see its [README](../usage/data/README.md)); `--check` lists the inconsistencies of the data. Standard library only. |
+| [`usage_report_extract.py`](usage_report_extract.py) | One-off: extracted the first version of `ssn/usage/data/report.json` and `ssn/usage/template.html` from the hand-written page. Kept to show how. |
 
 ## Running them
 
