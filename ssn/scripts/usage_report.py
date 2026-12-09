@@ -3,14 +3,16 @@
 
 Inputs, in ssn/usage/:
 - template.html: the prose of the report; each generated part is a placeholder comment
-  `<!-- usage-report: table <id> -->` or `<!-- usage-report: section <name> -->`;
+  `<!-- usage-report: list <id> -->` (a definition list of entries) or
+  `<!-- usage-report: section <name> -->`;
 - data/report.json: the datasets, ontologies, standards and term usage, maintained by hand;
 - data/*.json other than report.json: generated contributions (for instance software.json,
   produced by the sosa-usage-oss project), with the same kinds of entries plus `software`.
   Entries with `"status": "draft"` (not yet confirmed by their maintainers) are shown, marked
   "(draft)" with an editor's note, unless --checked-only is given.
 
-The output is static HTML for ReSpec: no script fills the tables in the browser.
+The output is static HTML for ReSpec, with no table (definition lists, as in the term
+descriptions of the ontology, read well on a phone) and no script that fills the page in the browser.
 
 Usage:
   python3 ssn/scripts/usage_report.py                    # rebuild ssn/usage/index.html
@@ -37,16 +39,6 @@ MODULE_FILES = {  # module name in the report -> ontology file of the 2023 editi
     "Sample relations": "extensions/sample-relations.ttl",
     "SOSA System": "extensions/sosa-system.ttl",
 }
-CAPTIONS = {
-    "old-datasets": "Datasets for 2017 edition",
-    "new-datasets": "New datasets for 2023 edition",
-    "old-ontologies": "Ontologies that reuse the SSN ontology 2017 edition",
-    "new-ontologies": "New ontologies for 2023 edition",
-    "software-table": "Open-source software that uses SOSA/SSN terms",
-    "term-usage": "Core Ontology term usage ",
-}
-
-
 # --------------------------------------------------------------------------- data
 
 def load(data_dir: Path, checked_only: bool) -> dict:
@@ -156,60 +148,57 @@ def drafts_note(entries: list) -> str:
         Entries marked "(draft)" were found by a review of open-source repositories and are pending
         confirmation by their maintainers: their description and the names of their authors may change,
         and an entry is removed at its maintainers' request. Their evidence is already counted in
-        <a href="#term-usage"></a>.
+        <a href="#usage"></a>.
       </div>
       """)
 
 
-def table(tid: str, headers: list, rows: list) -> str:
-    """rows: a list of cells, a (row id, cells) pair, or a ready-made <tr> string."""
-    head = "".join(f"\n            <th>{h}</th>" for h in headers)
-    body = []
-    for r in rows:
-        if isinstance(r, str):
-            body.append(r)
-            continue
-        rid, cells = r if isinstance(r, tuple) else (None, r)
-        attr = f' id="{rid}"' if rid else ""
-        body.append(f"\n          <tr{attr}>" + "".join(f"\n            <td>{c}</td>" for c in cells) + "\n          </tr>")
-    return (f'<table class="numbered" id="{tid}">\n        <caption>{CAPTIONS[tid]}</caption>\n'
-            f"        <thead>\n          <tr>{head}\n          </tr>\n        </thead>\n"
-            f"        <tbody>{''.join(body)}\n        </tbody>\n      </table>")
+def dl(items: list, indent: str = "      ") -> str:
+    """A definition list in the style of the term descriptions of the ontology: one <div> per
+    entry (with its id, if any), holding a <dt> and a <dd>. items: (id or None, dt html, dd html)."""
+    out = [f"{indent}<dl>"]
+    for iid, dt, dd in items:
+        attr = f' id="{iid}"' if iid else ""
+        out += [f"{indent}  <div{attr}>", f"{indent}    <dt>{dt}</dt>", f"{indent}    <dd>{dd}", f"{indent}    </dd>",
+                f"{indent}  </div>"]
+    out.append(f"{indent}</dl>")
+    return "\n".join(out)
 
 
-def entry_table(tid: str, entries: list, kind: str, source: bool) -> str:
-    rows = []
+def para(*lines) -> str:
+    lines = [x for x in lines if x]
+    return "".join(f"\n          <p>{x}</p>" for x in lines)
+
+
+def entry_list(kind: str, entries: list) -> str:
+    items = []
     for e in entries:
-        main = inline(e.get(kind, []))
-        if e.get("description"):
-            main += f"<br>{esc(e['description'])}"
-        r = [label(kind, e), main]
-        if source:
-            r.append(inline(e.get("source", [])))
-        rows.append((entry_id(kind, e), r) if "_from" in e else r)
-    headers = ["Identifier", kind.capitalize()] + (["Source"] if source else [])
-    return drafts_note(entries) + table(tid, headers, rows)
+        src = inline(e.get("source", []))
+        items.append((entry_id(kind, e), label(kind, e),
+                      para(inline(e.get(kind, [])), esc(e.get("description", "")),
+                           f"Source: {src}" if src else "")))
+    return drafts_note(entries) + dl(items).lstrip()
 
 
 def software_section(entries: list) -> str:
     if not entries:
         return ""
-    rows = []
+    items = []
     for e in sorted(entries, key=lambda e: e["id"].lower()):
-        main = f'<a href="{html.escape(e["url"])}">{esc(e["name"])}</a>'
-        if e.get("description"):
-            main += f"<br>{esc(e['description'])}"
-        rows.append((entry_id("software", e),
-                     [label("software", e), main, inline(e.get("source", [])), esc(e.get("last_use") or "")]))
+        src = inline(e.get("source", []))
+        items.append((entry_id("software", e), label("software", e),
+                      para(f'<a href="{html.escape(e["url"])}">{esc(e["name"])}</a>', esc(e.get("description", "")),
+                           f"Source: {src}" if src else "",
+                           f"Last commit on the files that use the terms: {esc(e['last_use'])}" if e.get("last_use") else "")))
     return f"""<section id="software">
       <h2>Software</h2>
       <p>
-        <a href="#software-table"></a> presents open-source software that uses terms of the SSN ontology
+        This section lists open-source software that uses terms of the SSN ontology
         in its code, its data or its queries. The use of each term was found in the files of the repository,
         at the commit given in the data, and checked by hand. An asterisk marks software maintained by an
         editor of the ontology or by their organisation.
       </p>
-      {drafts_note(entries)}{table("software-table", ["Identifier", "Software", "Source", "Last commit on the files that use the terms"], rows)}
+      {drafts_note(entries)}{dl(items).lstrip()}
     </section>
 """
 
@@ -228,12 +217,12 @@ def standards_section(entries: list) -> str:
 
 
 def term_rows(data: dict) -> list:
-    """The modules of the term usage table, each row with its evidence merged and counted.
+    """The modules of the term usage, each row with its evidence merged and counted.
 
     A row gets the evidence listed by hand in report.json, plus the generated entries (software,
     datasets, ontologies) that use one of its terms. Its independent evidence leaves out the
     entries of the editors (marked with an asterisk). Terms of the 2023 ontology files that no row
-    lists get a row of their own, so that they appear in the table, with no evidence.
+    lists get a row of their own, so that they appear in the report, with no evidence.
     """
     gen = {k: evidence_by_term([e for e in data[k] if "terms" in e]) for k in ("datasets", "ontologies", "software")}
     modules = [{"module": m["module"], "rows": [dict(r) for r in m["rows"]]} for m in data["term_usage"]]
@@ -281,31 +270,45 @@ def row_id(r: dict) -> str:
 
 def wanted_note(r: dict) -> str:
     have = "No independent evidence of use so far." if r["independent"] == 0 else "One independent evidence of use so far."
-    return (f'<div class="ednote" title="Implementations wanted">{have} '
+    return (f'\n          <div class="ednote" title="Implementations wanted">{have} '
             f'<a href="#contribute">Report an implementation</a>.</div>')
 
 
-def term_table(data: dict, modules: list) -> str:
-    with_sw = bool(data["software"])
-    headers = ["Term", "Datasets", "Ontologies"] + (["Software"] if with_sw else []) + ["Total", "Comment"]
-    rows = []
+def evidence_links(names: list, ids: dict) -> str:
+    """Names of evidence, each a link to its entry when it is the identifier of one."""
+    out = []
+    for n in names:
+        bare = n.rstrip("*")
+        out.append(f'<a href="#{ids[bare]}">{esc(bare)}</a>{n[len(bare):]}' if bare in ids else esc(n))
+    return ", ".join(out)
+
+
+def term_sections(data: dict, modules: list) -> str:
+    ids = {kind: {e["id"]: entry_id(single, e) for e in data[kind]}
+           for kind, single in (("datasets", "dataset"), ("ontologies", "ontology"), ("software", "software"))}
+    out = []
     for m in modules:
-        rows.append(f'\n          <tr>\n            <th colspan="{len(headers)}">Module: {esc(m["module"])}</th>\n          </tr>')
+        items = []
         for r in m["rows"]:
-            cell = "\n              " + "\n              <br>\n              ".join(
+            dt = "<br>".join(
                 f'<a href="{html.escape(t.get("href") or SPEC + t["term"].replace(":", "-"))}">{esc(t["term"])}</a>'
-                + ("*" if t.get("new") else "") for t in r["terms"]) + "\n            "
+                + ("*" if t.get("new") else "") for t in r["terms"])
             comment = esc(r.get("comment", ""))
             if r.get("abstract"):
-                rows.append((row_id(r), [cell, "-", "-"] + (["-"] if with_sw else []) + ["-", comment]))
+                items.append((row_id(r), dt, para("Abstract: no direct use expected.", comment)))
                 continue
+            lines = [f"{label}: {evidence_links(r[k], ids[k])}"
+                     for label, k in (("Datasets", "datasets"), ("Ontologies", "ontologies"), ("Software", "software")) if r[k]]
             evidence = r["datasets"] + r["ontologies"] + r["software"]
-            total = r.get("total") or (str(len(evidence)) if evidence else "")
-            if r["wanted"]:
-                comment = (comment + "\n              " if comment else "") + wanted_note(r)
-            rows.append((row_id(r), [cell, esc(", ".join(r["datasets"])), esc(", ".join(r["ontologies"]))]
-                         + ([esc(", ".join(r["software"]))] if with_sw else []) + [esc(total), comment]))
-    return table("term-usage", headers, rows)
+            total = r.get("total") or str(len(evidence))
+            summary = "<br>".join(lines + [f"Total: {esc(total)}"]) if evidence else "No evidence of use so far."
+            items.append((row_id(r), dt, para(summary, comment) + (wanted_note(r) if r["wanted"] else "")))
+        slug = re.sub(r"[^a-z0-9]+", "-", m["module"].lower()).strip("-")
+        out.append(f"""<section id="usage-module-{slug}">
+        <h3>{esc(m["module"])}</h3>
+{dl(items, "        ")}
+      </section>""")
+    return "\n      ".join(out)
 
 
 def contribute_section(modules: list) -> str:
@@ -324,7 +327,8 @@ def contribute_section(modules: list) -> str:
         or propose the entry directly in <code>ssn/usage/data/report.json</code>.
       </p>
       <p>
-        {len(wanted)} rows of <a href="#term-usage"></a> have fewer than two independent pieces of evidence.
+        {len(wanted)} terms or pairs of inverse properties in <a href="#usage"></a> have fewer than two
+        independent pieces of evidence.
         Implementations of these terms are especially welcome:
       </p>
       <ul>{items}
@@ -336,11 +340,11 @@ def contribute_section(modules: list) -> str:
 def build(data: dict, template: str) -> str:
     modules = term_rows(data)
     parts = {
-        ("table", "old-datasets"): entry_table("old-datasets", [e for e in data["datasets"] if e.get("edition") == "2017"], "dataset", True),
-        ("table", "new-datasets"): entry_table("new-datasets", [e for e in data["datasets"] if e.get("edition") != "2017"], "dataset", True),
-        ("table", "old-ontologies"): entry_table("old-ontologies", [e for e in data["ontologies"] if e.get("edition") == "2017"], "ontology", False),
-        ("table", "new-ontologies"): entry_table("new-ontologies", [e for e in data["ontologies"] if e.get("edition") != "2017"], "ontology", True),
-        ("table", "term-usage"): term_table(data, modules),
+        ("list", "old-datasets"): entry_list("dataset", [e for e in data["datasets"] if e.get("edition") == "2017"]),
+        ("list", "new-datasets"): entry_list("dataset", [e for e in data["datasets"] if e.get("edition") != "2017"]),
+        ("list", "old-ontologies"): entry_list("ontology", [e for e in data["ontologies"] if e.get("edition") == "2017"]),
+        ("list", "new-ontologies"): entry_list("ontology", [e for e in data["ontologies"] if e.get("edition") != "2017"]),
+        ("section", "term-usage"): term_sections(data, modules),
         ("section", "contribute"): contribute_section(modules),
         ("section", "software"): software_section(data["software"]),
         ("section", "standards"): standards_section(data["standards"]),
@@ -353,7 +357,7 @@ def build(data: dict, template: str) -> str:
             sys.exit(f"unknown placeholder {m.group(0)}")
         used.add(key)
         return parts[key]
-    out = re.sub(r"<!-- usage-report: (table|section) ([\w-]+) -->", sub, template)
+    out = re.sub(r"<!-- usage-report: (list|section) ([\w-]+) -->", sub, template)
     missing = set(parts) - used
     if missing:
         sys.exit(f"placeholders missing from the template: {sorted(missing)}")
@@ -403,7 +407,7 @@ def check(data: dict) -> list:
                         unknown.setdefault((kind, n), []).append(key[0])
     for (kind, n), rows in sorted(unknown.items()):
         issues.append(f"{kind} '{n}', listed in {len(rows)} term rows ({', '.join(rows[:3])}{', …' if len(rows) > 3 else ''}), "
-                      f"is no identifier of the {kind} tables")
+                      f"is no identifier of the {kind} lists")
     in_table = {t for k in rows_of for t in k}
     for module, terms in ontology_terms().items():
         missing = [t for t in terms if t not in in_table]
@@ -414,7 +418,7 @@ def check(data: dict) -> list:
     for e in data["software"] + [e for e in data["datasets"] + data["ontologies"] if "terms" in e]:
         lost = [t for t in e.get("terms", []) if t not in in_page and canonical(t) not in in_page]
         if lost:
-            issues.append(f"{e['id']} ({e.get('_from')}): terms with no row in the term usage table, "
+            issues.append(f"{e['id']} ({e.get('_from')}): terms with no row in the term usage, "
                           f"and no 2023 equivalent (left out of the counts): {', '.join(lost)}")
     return issues
 

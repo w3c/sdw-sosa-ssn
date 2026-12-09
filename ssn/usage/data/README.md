@@ -21,7 +21,7 @@ contributions and the "Implementations wanted" notes are ReSpec editor's notes
   instance `software.json` produced by the
   [sosa-usage-oss](https://github.com/maximelefrancois86/sosa-usage-oss) project. Its
   entries carry the terms they use, and the generator adds them to the rows of the term
-  usage table. Entries with `"status": "draft"` are shown marked "(draft)", with an editor's note,
+  usage. Entries with `"status": "draft"` are shown marked "(draft)", with an editor's note,
   until their maintainers confirm them; `--checked-only` leaves them out.
 
 ## Inline content
@@ -33,8 +33,8 @@ link; `"\n"` for a line break.
 
 ```jsonc
 {
-  "datasets": [            // tables "Datasets for 2017 edition" and "New datasets for 2023 edition"
-    {"id": "D24", "edition": "2023",          // "2017" or "2023": which table
+  "datasets": [            // lists "Datasets for 2017 edition" and "New datasets for 2023 edition"
+    {"id": "D24", "edition": "2023",          // "2017" or "2023": which list
      "dataset": [{"text": "SAREF", "href": "https://saref.etsi.org/core/"}],   // inline
      "source": ["Maxime Lefrançois, ", {"text": "…", "href": "…"}],           // inline
      "label": ["SEAS-SSN", "\n", "Alignment"]}  // optional: identifier shown on two lines
@@ -45,7 +45,7 @@ link; `"\n"` for a line break.
   "standards": [           // section "Standards", shown when not empty
     {"text": [ … inline … ], "status": "draft"}
   ],
-  "term_usage": [          // table "Core Ontology term usage", by module
+  "term_usage": [          // section "Term usage", one subsection per module
     {"module": "SOSA Common",
      "rows": [
        {"terms": [{"term": "sosa:hasInput", "new": false},     // new: added in the 2023 edition (asterisk)
@@ -72,7 +72,7 @@ call for implementations.
   "generated_by": "sosa-usage-oss, scripts/export_report_data.py",
   "date": "2026-12-09",
   "software": [
-    {"id": "connected-systems-pygeoapi",      // shown in the tables; unique
+    {"id": "connected-systems-pygeoapi",      // shown in the lists, and in the anchor #software-<id>; unique
      "name": "connected-systems-pygeoapi",
      "url": "https://github.com/52North/connected-systems-pygeoapi",
      "description": "…",
@@ -91,8 +91,16 @@ call for implementations.
 
 ## Counting
 
-A row of the term usage table gets the evidence listed in `report.json` and the generated
+A row of the term usage gets the evidence listed in `report.json` and the generated
 entries that use one of its terms. Its total counts all of them; its *independent* evidence
 leaves out the entries marked with an asterisk. A row with fewer than two independent pieces
 of evidence gets an "Implementations wanted" note, and is listed in the call for
 contributions.
+
+## Layout
+
+The page has no table: each entry, and each term (or pair of inverse properties) of the term usage,
+is a `<div>` of a definition list, as in the term descriptions of the ontology, so that the page
+reads well on a phone. Each generated entry has an anchor: `#dataset-<id>`, `#ontology-<id>`,
+`#software-<id>`; each term, `#usage-<prefix>-<Term>`. The identifiers listed as evidence of a term
+link to their entry.
