@@ -1,7 +1,7 @@
 {
  "generated_by": "sosa-usage-oss, scripts/export_report_data.py",
  "date": "2026-12-09",
- "about": "Proposed entries from a search of SOSA/SSN uses in open-source repositories on GitHub; terms verified in the files at the given commit. Drafts until checked by the editors.",
+ "about": "Proposed entries from a search of SOSA/SSN uses in open-source repositories on GitHub, and in SPARQL endpoints, open data portals, research data repositories and ontology catalogues; terms verified in the files at the given commit, or in the store. Drafts until checked by the editors.",
  "software": [
   {
    "id": "connected-systems-pygeoapi",
@@ -92,6 +92,39 @@
    "url": "https://github.com/AnthonyXiang223/Saudi-Graph"
   },
   {
+   "id": "abis-synth",
+   "editors": false,
+   "description": "A Python library that synthesises test data conforming to the Australian Biodiversity Information Standard (ABIS) and the TERN ontology, for testing and training of the Biodiversity Data Repository. The generated graphs describe sites, samplings, samples and observations with SOSA properties.",
+   "source": [
+    "Nicholas Car (main author); Peter Philips; Ashley Sommer, Biodiversity Data Repository team, Australian Department of Climate Change, Energy, the Environment and Water (DCCEEW); originally SURROUND Australia"
+   ],
+   "last_use": "2024-08-29",
+   "repository": "AusBIGG/abis-synth",
+   "commit": "1587ff45fb6de5c9c636c15536d31172cc879ae0",
+   "terms": [
+    "sosa:hasFeatureOfInterest",
+    "sosa:hasResult",
+    "sosa:hasSample",
+    "sosa:hasSimpleResult",
+    "sosa:isResultOf",
+    "sosa:isSampleOf",
+    "sosa:observedProperty",
+    "sosa:phenomenonTime",
+    "sosa:resultTime",
+    "sosa:usedProcedure"
+   ],
+   "evidence": [
+    "https://github.com/AusBIGG/abis-synth/blob/1587ff45fb6de5c9c636c15536d31172cc879ae0/client/model/observation.py",
+    "https://github.com/AusBIGG/abis-synth/blob/1587ff45fb6de5c9c636c15536d31172cc879ae0/client/model/sampling.py",
+    "https://github.com/AusBIGG/abis-synth/blob/1587ff45fb6de5c9c636c15536d31172cc879ae0/client/model/sample.py",
+    "https://github.com/AusBIGG/abis-synth/blob/1587ff45fb6de5c9c636c15536d31172cc879ae0/test_client_broad.ttl",
+    "https://github.com/AusBIGG/abis-synth/blob/1587ff45fb6de5c9c636c15536d31172cc879ae0/roos_dummy_conservation.ttl"
+   ],
+   "status": "draft",
+   "name": "ABIS Synth",
+   "url": "https://github.com/AusBIGG/abis-synth"
+  },
+  {
    "id": "csapi_compliance",
    "editors": false,
    "description": "The CS API Compliance Assessor is a Next.js web application that tests endpoints implementing OGC API – Connected Systems Parts 1 and 2 against 233 requirements and produces conformance reports, as a developer pre-flight before the OGC TeamEngine test suite.",
@@ -125,6 +158,42 @@
    "status": "draft",
    "name": "CS API Compliance Assessor",
    "url": "https://github.com/Botts-Innovative-Research/csapi_compliance"
+  },
+  {
+   "id": "ets-ogcapi-connectedsystems10",
+   "editors": false,
+   "description": "A Java/TestNG Executable Test Suite for OGC API – Connected Systems Parts 1 and 2, targeting OGC TeamEngine. The test suite checks that the systems, deployments, procedures, sampling features and properties a server returns carry the SOSA types required by the standard, and creates such resources in its write tests.",
+   "source": [
+    "Cameron S. Hunt, Botts Innovative Research (GeoRobotix); for the OGC TeamEngine certification track"
+   ],
+   "last_use": "2026-08-04",
+   "repository": "Botts-Innovative-Research/ets-ogcapi-connectedsystems10",
+   "commit": "43c4287122276fab94185e677602c048feaef3fa",
+   "terms": [
+    "sosa:ActuatingProcedure",
+    "sosa:Actuator",
+    "sosa:Deployment",
+    "sosa:ObservingProcedure",
+    "sosa:Platform",
+    "sosa:Procedure",
+    "sosa:Property",
+    "sosa:Sample",
+    "sosa:Sampler",
+    "sosa:SamplingProcedure",
+    "sosa:Sensor",
+    "sosa:System",
+    "sosa:phenomenonTime",
+    "sosa:resultTime"
+   ],
+   "evidence": [
+    "https://github.com/Botts-Innovative-Research/ets-ogcapi-connectedsystems10/blob/43c4287122276fab94185e677602c048feaef3fa/src/main/java/org/opengis/cite/ogcapiconnectedsystems10/conformance/sensorml/SensorMlSupport.java",
+    "https://github.com/Botts-Innovative-Research/ets-ogcapi-connectedsystems10/blob/43c4287122276fab94185e677602c048feaef3fa/src/main/java/org/opengis/cite/ogcapiconnectedsystems10/conformance/deployments/DeploymentFeaturesSupport.java",
+    "https://github.com/Botts-Innovative-Research/ets-ogcapi-connectedsystems10/blob/43c4287122276fab94185e677602c048feaef3fa/src/main/java/org/opengis/cite/ogcapiconnectedsystems10/conformance/createreplacedelete/CreateReplaceDeleteSupport.java",
+    "https://github.com/Botts-Innovative-Research/ets-ogcapi-connectedsystems10/blob/43c4287122276fab94185e677602c048feaef3fa/src/main/java/org/opengis/cite/ogcapiconnectedsystems10/conformance/part2/swecommonjson/Part2SweCommonJsonTests.java"
+   ],
+   "status": "draft",
+   "name": "OGC API – Connected Systems Executable Test Suite",
+   "url": "https://github.com/Botts-Innovative-Research/ets-ogcapi-connectedsystems10"
   },
   {
    "id": "qgis-oacs-plugin",
@@ -197,6 +266,73 @@
    "status": "draft",
    "name": "semconnect",
    "url": "https://github.com/C360Studio/semconnect"
+  },
+  {
+   "id": "abis-portal",
+   "editors": false,
+   "description": "The backend web API and web UI of the ABIS Portal, a development service where data providers validate biodiversity data against the Australian Biodiversity Information Standard (ABIS). The service validates RDF data with the ABIS, SOSA and TERN SHACL validators and applies SOSA observation-collection semantics before validation.",
+   "source": [
+    "Edmond Chuc (main author); David Habgood (also as david); Nicholas Car; recalcitrantsupplant (account), Department of Climate Change, Energy, the Environment and Water (DCCEEW), Biodiversity Data Repository project; development by Kurrawong AI"
+   ],
+   "last_use": "2024-11-05",
+   "repository": "dcceew-bdr/abis-portal",
+   "commit": "e9573ca90fb6159dc3907e0fe420fe5c0dfdd931",
+   "terms": [
+    "sosa:ObservationCollection",
+    "sosa:hasFeatureOfInterest",
+    "sosa:hasMember",
+    "sosa:hasResult",
+    "sosa:hasSample",
+    "sosa:hasSimpleResult",
+    "sosa:isResultOf",
+    "sosa:isSampleOf",
+    "sosa:madeBySensor",
+    "sosa:observedProperty",
+    "sosa:phenomenonTime",
+    "sosa:usedProcedure"
+   ],
+   "evidence": [
+    "https://github.com/dcceew-bdr/abis-portal/blob/e9573ca90fb6159dc3907e0fe420fe5c0dfdd931/abis_portal/queries.py",
+    "https://github.com/dcceew-bdr/abis-portal/blob/e9573ca90fb6159dc3907e0fe420fe5c0dfdd931/abis_portal/router/validate.py",
+    "https://github.com/dcceew-bdr/abis-portal/blob/e9573ca90fb6159dc3907e0fe420fe5c0dfdd931/abis-portal-ui/src/assets/examples/scale_10.ttl"
+   ],
+   "status": "draft",
+   "name": "ABIS Portal",
+   "url": "https://github.com/dcceew-bdr/abis-portal"
+  },
+  {
+   "id": "fla01-vocabulary-hub-imec",
+   "editors": false,
+   "description": "A public release, for the Flemish pilot of the deployEMDS mobility data space project, of IDLab's vocabulary hub demonstrator: a web application that loads DCAT-AP feeds, maps datasets to RDF with YARRRML, registers SHACL profiles, and aligns datasets between profiles with SPARQL CONSTRUCT pipelines. It adds traffic-count predictions served as LDES and aligned to OSLO Verkeersmetingen.",
+   "source": [
+    "Ismail Kutlu (release); Ruben Dedecker and Julian Rojas (original, KNowledgeOnWebScale/vocabulary-hub), IDLab (Ghent University – imec); deployEMDS project (European Mobility Data Space)"
+   ],
+   "last_use": "2026-05-06",
+   "repository": "deployEMDS/fla01-vocabulary-hub-imec",
+   "commit": "d9cd420ad9c1078a236f75a6915428cc49c38087",
+   "terms": [
+    "sosa:FeatureOfInterest",
+    "sosa:Observation",
+    "sosa:Result",
+    "sosa:Sensor",
+    "sosa:hasFeatureOfInterest",
+    "sosa:hasResult",
+    "sosa:hasSimpleResult",
+    "sosa:madeBySensor",
+    "sosa:observedProperty",
+    "sosa:phenomenonTime",
+    "sosa:resultTime"
+   ],
+   "evidence": [
+    "https://github.com/deployEMDS/fla01-vocabulary-hub-imec/blob/d9cd420ad9c1078a236f75a6915428cc49c38087/public/shapes/prediction-sosa-shape.ttl",
+    "https://github.com/deployEMDS/fla01-vocabulary-hub-imec/blob/d9cd420ad9c1078a236f75a6915428cc49c38087/public/shapes/sosa-ssn-shape.ttl",
+    "https://github.com/deployEMDS/fla01-vocabulary-hub-imec/blob/d9cd420ad9c1078a236f75a6915428cc49c38087/mapping.example.yml",
+    "https://github.com/deployEMDS/fla01-vocabulary-hub-imec/blob/d9cd420ad9c1078a236f75a6915428cc49c38087/src/components/PipelineManager.tsx",
+    "https://github.com/deployEMDS/fla01-vocabulary-hub-imec/blob/d9cd420ad9c1078a236f75a6915428cc49c38087/public/feeds/pipelines-feed.ttl"
+   ],
+   "status": "draft",
+   "name": "Vocabulary Hub demonstrator, deployEMDS (Flanders pilot release)",
+   "url": "https://github.com/deployEMDS/fla01-vocabulary-hub-imec"
   },
   {
    "id": "glaux-server",
@@ -285,6 +421,75 @@
    "status": "draft",
    "name": "jsonld-ex",
    "url": "https://github.com/jemsbhai/jsonld-ex"
+  },
+  {
+   "id": "vocabulary-hub",
+   "editors": false,
+   "description": "IDLab's vocabulary hub demonstrator for the deployEMDS mobility data space project: a web application that loads DCAT-AP feeds, maps datasets to RDF with YARRRML, registers SHACL profiles, and aligns datasets between profiles with SPARQL CONSTRUCT pipelines; SOSA is the profile of the traffic and travel-time observations.",
+   "source": [
+    "Ruben Dedecker (main author); Julian Rojas, IDLab (Ghent University – imec), KNoWS team; deployEMDS project (European Mobility Data Space)"
+   ],
+   "last_use": "2026-05-29",
+   "repository": "KNowledgeOnWebScale/vocabulary-hub",
+   "commit": "b9656660e44ba053db9389759fa94b8970b2d8b4",
+   "terms": [
+    "sosa:FeatureOfInterest",
+    "sosa:Observation",
+    "sosa:Result",
+    "sosa:Sensor",
+    "sosa:hasFeatureOfInterest",
+    "sosa:hasResult",
+    "sosa:hasSimpleResult",
+    "sosa:hosts",
+    "sosa:madeBySensor",
+    "sosa:observedProperty",
+    "sosa:phenomenonTime",
+    "sosa:resultTime"
+   ],
+   "evidence": [
+    "https://github.com/KNowledgeOnWebScale/vocabulary-hub/blob/b9656660e44ba053db9389759fa94b8970b2d8b4/mapping.example.yml",
+    "https://github.com/KNowledgeOnWebScale/vocabulary-hub/blob/b9656660e44ba053db9389759fa94b8970b2d8b4/src/components/PipelineManager.tsx",
+    "https://github.com/KNowledgeOnWebScale/vocabulary-hub/blob/b9656660e44ba053db9389759fa94b8970b2d8b4/src/components/MapDatasets.tsx",
+    "https://github.com/KNowledgeOnWebScale/vocabulary-hub/blob/b9656660e44ba053db9389759fa94b8970b2d8b4/src/util/mock.ts",
+    "https://github.com/KNowledgeOnWebScale/vocabulary-hub/blob/b9656660e44ba053db9389759fa94b8970b2d8b4/data/test/telraam_page$.ttl"
+   ],
+   "status": "draft",
+   "name": "Vocabulary Hub demonstrator, deployEMDS",
+   "url": "https://github.com/KNowledgeOnWebScale/vocabulary-hub"
+  },
+  {
+   "id": "cogitarelink-fabric",
+   "editors": false,
+   "description": "A research prototype of a 'knowledge fabric': a federation of self-describing SPARQL endpoints (VoID, DCAT, SHACL, DID/VC) that LLM agents navigate. Each fabric node stores sensor observations in SOSA, loads the SOSA ontology as its TBox and constrains the observations with SHACL shapes.",
+   "source": [
+    "Charles Vardeman, University of Notre Dame (LA3D lab, Center for Research Computing)"
+   ],
+   "last_use": "2026-03-11",
+   "repository": "LA3D/cogitarelink-fabric",
+   "commit": "ddb4db4299419b1faebb4b8fa904f2d5714afb75",
+   "terms": [
+    "sosa:ObservableProperty",
+    "sosa:Observation",
+    "sosa:ObservationCollection",
+    "sosa:Platform",
+    "sosa:Sensor",
+    "sosa:hasSimpleResult",
+    "sosa:hosts",
+    "sosa:isHostedBy",
+    "sosa:madeBySensor",
+    "sosa:observedProperty",
+    "sosa:observes",
+    "sosa:resultTime"
+   ],
+   "evidence": [
+    "https://github.com/LA3D/cogitarelink-fabric/blob/ddb4db4299419b1faebb4b8fa904f2d5714afb75/shapes/endpoint-sosa.ttl",
+    "https://github.com/LA3D/cogitarelink-fabric/blob/ddb4db4299419b1faebb4b8fa904f2d5714afb75/scripts/bootstrap_data.py",
+    "https://github.com/LA3D/cogitarelink-fabric/blob/ddb4db4299419b1faebb4b8fa904f2d5714afb75/fabric/node/void_templates.py",
+    "https://github.com/LA3D/cogitarelink-fabric/blob/ddb4db4299419b1faebb4b8fa904f2d5714afb75/agents/fabric_query.py"
+   ],
+   "status": "draft",
+   "name": "cogitarelink-fabric",
+   "url": "https://github.com/LA3D/cogitarelink-fabric"
   },
   {
    "id": "specimen_catalogue",
@@ -531,6 +736,121 @@
  ],
  "ontologies": [
   {
+   "id": "GDIM",
+   "editors": false,
+   "description": "The common information model of the AD4GD project for Green Deal data (water quality, air quality, biodiversity): a cross-domain ontology derived from the DEMETER Agriculture Information Model, domain ontologies, a Green Deal profile with SHACL shapes, JSON-LD contexts, SKOS vocabularies of sensors and properties, and mappings of the pilots' data. Observations, sensors and features of interest are modelled with SOSA/SSN.",
+   "source": [
+    "Alejandro Villar (also as avillar); Raul Palma; ivetteserral (account), AD4GD project (All Data for Green Deal, Horizon Europe); Poznan Supercomputing and Networking Center (PSNC); Open Geospatial Consortium"
+   ],
+   "last_use": "2026-12-07",
+   "repository": "AD4GD/GDIM",
+   "commit": "45978416279c2808c18c48cbd01f4506b8485a17",
+   "terms": [
+    "sosa:ActuatableProperty",
+    "sosa:Actuation",
+    "sosa:FeatureOfInterest",
+    "sosa:ObservableProperty",
+    "sosa:Observation",
+    "sosa:ObservationCollection",
+    "sosa:Platform",
+    "sosa:Procedure",
+    "sosa:Result",
+    "sosa:Sample",
+    "sosa:Sampling",
+    "sosa:Sensor",
+    "sosa:hasFeatureOfInterest",
+    "sosa:hasMember",
+    "sosa:hasResult",
+    "sosa:hasSimpleResult",
+    "sosa:hasUltimateFeatureOfInterest",
+    "sosa:hosts",
+    "sosa:isFeatureOfInterestOf",
+    "sosa:isHostedBy",
+    "sosa:madeBySensor",
+    "sosa:madeObservation",
+    "sosa:observedProperty",
+    "sosa:observes",
+    "sosa:phenomenonTime",
+    "sosa:resultTime",
+    "sosa:usedProcedure",
+    "ssn:Deployment",
+    "ssn:Property",
+    "ssn:System",
+    "ssn:deployedOnPlatform",
+    "ssn:deployedSystem",
+    "ssn:hasDeployment",
+    "ssn:hasInput",
+    "ssn:hasOutput",
+    "ssn:hasProperty",
+    "ssn:hasSubSystem",
+    "ssn:implementedBy",
+    "ssn:implements",
+    "ssn:inDeployment",
+    "ssn:isPropertyOf"
+   ],
+   "evidence": [
+    "https://github.com/AD4GD/GDIM/blob/45978416279c2808c18c48cbd01f4506b8485a17/shacl/cross-domain-SHACL.ttl",
+    "https://github.com/AD4GD/GDIM/blob/45978416279c2808c18c48cbd01f4506b8485a17/AD4GD-pilots-mappings/sensor-community/sensor_community.sparql",
+    "https://github.com/AD4GD/GDIM/blob/45978416279c2808c18c48cbd01f4506b8485a17/AD4GD-vocabularies/pilot-3-air-quality-sensors.ttl",
+    "https://github.com/AD4GD/GDIM/blob/45978416279c2808c18c48cbd01f4506b8485a17/gdProperty.ttl"
+   ],
+   "status": "draft",
+   "edition": "2023",
+   "ontology": [
+    {
+     "text": "AD4GD Green Deal Information Model (GDIM)",
+     "href": "https://github.com/AD4GD/GDIM"
+    }
+   ]
+  },
+  {
+   "id": "application-profile",
+   "editors": false,
+   "description": "The application profile of Defra's Data Services Platform 3 (environment.data.gov.uk), a ReSpec specification of how environmental datasets are published as linked data through REST APIs and SPARQL. Its observation model is based on SOSA: features of interest, samplings, samples, procedures, properties, observations and observation collections, with normative property tables and worked examples from the Ecology and Fish data.",
+   "source": [
+    "Avery Vigolo (editor, Telespazio UK; GitHub averyvigolo-tpz); Pritam Bhudia; Andrew Fergusson, Defra (UK Department for Environment, Food & Rural Affairs), Data Services Platform 3; Agrimetrics; Telespazio UK"
+   ],
+   "last_use": null,
+   "repository": "agrimetrics/application-profile",
+   "commit": "ae5cd319aad719f13e152ec286aad7365952a089",
+   "terms": [
+    "sosa:FeatureOfInterest",
+    "sosa:Observation",
+    "sosa:ObservationCollection",
+    "sosa:Procedure",
+    "sosa:Property",
+    "sosa:Sample",
+    "sosa:Sampling",
+    "sosa:endTime",
+    "sosa:hasFeatureOfInterest",
+    "sosa:hasOriginalSample",
+    "sosa:hasProperty",
+    "sosa:hasResult",
+    "sosa:hasSample",
+    "sosa:hasUltimateFeatureOfInterest",
+    "sosa:isMemberOf",
+    "sosa:isResultOf",
+    "sosa:isSampleOf",
+    "sosa:observedProperty",
+    "sosa:phenomenonTime",
+    "sosa:resultTime",
+    "sosa:startTime",
+    "sosa:usedProcedure"
+   ],
+   "evidence": [
+    "https://github.com/agrimetrics/application-profile/blob/ae5cd319aad719f13e152ec286aad7365952a089/main.rst",
+    "https://github.com/agrimetrics/application-profile/blob/ae5cd319aad719f13e152ec286aad7365952a089/main.html"
+   ],
+   "status": "draft",
+   "edition": "2023",
+   "ontology": [
+    {
+     "text": "Defra Data Services Platform 3 (DSP3) Application Profile",
+     "href": "https://github.com/agrimetrics/application-profile"
+    }
+   ]
+  },
+  {
    "id": "OpenAgri-OCSM",
    "editors": false,
    "description": "The OpenAgri Common Semantic Model is a layered agricultural ontology based on the DEMETER Agriculture Information Model (AIM) and the Ploutos Common Semantic Model, published with an application profile (ocsm-profile.ttl), SHACL shapes, JSON-LD contexts, JSON schemas, converters and examples.",
@@ -600,6 +920,519 @@
    ]
   },
   {
+   "id": "oake",
+   "editors": false,
+   "description": "OAKE is an ontology project, at an early conceptual stage (v0.1), for describing the astronomical knowledge ecosystem: observatories, instruments, networks, observations, datasets and outreach. Its modelling decisions reuse SOSA/SSN for instruments, deployments and observations, as shown in worked examples (a TESS sky-quality photometer, all-sky cameras) and SPARQL queries; the OWL ontology itself is not yet written.",
+   "source": [
+    "Steven Piel, astrosemantics (GitHub organisation); no institution stated"
+   ],
+   "last_use": "2026-11-20",
+   "repository": "astrosemantics/oake",
+   "commit": "85abc7491818881a2b3a4423bc1468ee85cc4f9b",
+   "terms": [
+    "sosa:Deployment",
+    "sosa:FeatureOfInterest",
+    "sosa:Observation",
+    "sosa:Platform",
+    "sosa:Sensor",
+    "sosa:System",
+    "sosa:deployedSystem",
+    "sosa:hasDeployment",
+    "sosa:hasFeatureOfInterest",
+    "sosa:hasResult",
+    "sosa:madeBySensor",
+    "sosa:observedProperty",
+    "sosa:resultTime",
+    "sosa:startTime",
+    "ssn:Deployment",
+    "ssn:deployedOnPlatform",
+    "ssn:deployedSystem"
+   ],
+   "evidence": [
+    "https://github.com/astrosemantics/oake/blob/85abc7491818881a2b3a4423bc1468ee85cc4f9b/examples/tess-stars1523.ttl",
+    "https://github.com/astrosemantics/oake/blob/85abc7491818881a2b3a4423bc1468ee85cc4f9b/examples/allsky-deployments.ttl",
+    "https://github.com/astrosemantics/oake/blob/85abc7491818881a2b3a4423bc1468ee85cc4f9b/queries/instrument-deployment-at-date.rq"
+   ],
+   "status": "draft",
+   "edition": "2023",
+   "ontology": [
+    {
+     "text": "OAKE – Ontology for the Astronomical Knowledge Ecosystem",
+     "href": "https://github.com/astrosemantics/oake"
+    }
+   ]
+  },
+  {
+   "id": "appn-schema",
+   "editors": false,
+   "description": "The schema of the Australian Plant Phenomics Network for data management, in Turtle: APPN classes and properties declared as subclasses and subproperties of schema.org, PPEO (MIAPPE), bioschemas, SOSA/SSN, DDI-CDI and PROV, with generated documentation and a JSON-LD context for RO-Crate packaging of phenotyping data.",
+   "source": [
+    "Donald Hobern (main author); Joshua Bowden, Australian Plant Phenomics Network (APPN)"
+   ],
+   "last_use": "2026-11-19",
+   "repository": "aus-plant-phenomics-network/appn-schema",
+   "commit": "442c87c54ce93400f23640e2b27adbd47d519d57",
+   "terms": [
+    "sosa:ActuatableProperty",
+    "sosa:Actuation",
+    "sosa:Actuator",
+    "sosa:Execution",
+    "sosa:FeatureOfInterest",
+    "sosa:ObservableProperty",
+    "sosa:Observation",
+    "sosa:Platform",
+    "sosa:Procedure",
+    "sosa:Property",
+    "sosa:Sample",
+    "sosa:Sampler",
+    "sosa:Sampling",
+    "sosa:Sensor",
+    "sosa:actsOnProperty",
+    "sosa:hasFeatureOfInterest",
+    "sosa:hasResult",
+    "sosa:hasSimpleResult",
+    "sosa:hosts",
+    "sosa:isSampleOf",
+    "sosa:madeByActuator",
+    "sosa:madeBySampler",
+    "sosa:madeBySensor",
+    "sosa:observedProperty",
+    "sosa:resultTime",
+    "sosa:usedProcedure",
+    "ssn:Deployment"
+   ],
+   "evidence": [
+    "https://github.com/aus-plant-phenomics-network/appn-schema/blob/442c87c54ce93400f23640e2b27adbd47d519d57/appn-schema.ttl",
+    "https://github.com/aus-plant-phenomics-network/appn-schema/blob/442c87c54ce93400f23640e2b27adbd47d519d57/appn-schema-prov-alignment.ttl"
+   ],
+   "status": "draft",
+   "edition": "2023",
+   "ontology": [
+    {
+     "text": "APPN Schema",
+     "href": "https://github.com/aus-plant-phenomics-network/appn-schema"
+    }
+   ]
+  },
+  {
+   "id": "abis",
+   "editors": false,
+   "description": "The Australian national standard for biodiversity data, in effect since 2023-12-04, with its specification, profile declaration, validators (SHACL), mappings and examples. ABIS is a profile of the TERN ontology and of SOSA/SSN: biodiversity data are submitted as observation collections and observations.",
+   "source": [
+    "Nicholas Car (lead author, also as nicholascar); Les Kneebone; kheerand and katng-DCCEEW (accounts); Ashley Sommer, Australian Biodiversity Governance Group (AusBIGG) and its ABIS technical working group, with DCCEEW (Biodiversity Data Repository team) and TERN; initial work by SURROUND Australia"
+   ],
+   "last_use": "2026-08-10",
+   "repository": "AusBIGG/abis",
+   "commit": "bad82449769b020f34ed5828384fc319a80f25bf",
+   "terms": [
+    "sosa:Observation",
+    "sosa:ObservationCollection",
+    "sosa:hasFeatureOfInterest",
+    "sosa:hasMember",
+    "sosa:hasResult",
+    "sosa:hasSimpleResult",
+    "sosa:isSampleOf",
+    "sosa:observedProperty",
+    "sosa:phenomenonTime",
+    "sosa:resultTime",
+    "sosa:usedProcedure",
+    "ssn:hasInput"
+   ],
+   "evidence": [
+    "https://github.com/AusBIGG/abis/blob/bad82449769b020f34ed5828384fc319a80f25bf/validators/sosa.ttl",
+    "https://github.com/AusBIGG/abis/blob/bad82449769b020f34ed5828384fc319a80f25bf/validators/abis.ttl",
+    "https://github.com/AusBIGG/abis/blob/bad82449769b020f34ed5828384fc319a80f25bf/examples/message-new-observations.ttl",
+    "https://github.com/AusBIGG/abis/blob/bad82449769b020f34ed5828384fc319a80f25bf/tests/data/bdr-01-valid.ttl"
+   ],
+   "status": "draft",
+   "edition": "2023",
+   "ontology": [
+    {
+     "text": "Australian Biodiversity Information Standard (ABIS)",
+     "href": "https://ausbigg.github.io/abis/"
+    }
+   ]
+  },
+  {
+   "id": "HCMO",
+   "editors": false,
+   "description": "An ontology for home-cage monitoring of laboratory animals: enclosures, subjects and groups, environment measurements, observations and results, and the sensors, hardware and software that produce the data. It comes with modular Turtle sources, SHACL shapes, competency queries, a BFO–SOSA bridge profile, and an ISA/RO-Crate round trip.",
+   "source": [
+    "Damien Huzard (main author); Cyril Gilbert; Benoît Girard; with Gaoussou Sanou, Serge Sonfack Sounchio, Pierre Larmande, Philippe Rocca-Serra, Konstantin Todorov (CITATION.cff), Université de Montpellier (LIRMM, IMGT, DIADE) and partners; DOI 10.5281/zenodo.18925284"
+   ],
+   "last_use": "2026-10-13",
+   "repository": "dhuzard/HCMO",
+   "commit": "af55e6ed80186c2e80efdb57092f97959793d70e",
+   "terms": [
+    "sosa:Actuation",
+    "sosa:Actuator",
+    "sosa:ObservableProperty",
+    "sosa:Observation",
+    "sosa:Platform",
+    "sosa:Result",
+    "sosa:Sample",
+    "sosa:Sampling",
+    "sosa:Sensor",
+    "sosa:hasFeatureOfInterest",
+    "sosa:hasResult",
+    "sosa:hosts",
+    "sosa:madeBySensor",
+    "sosa:madeObservation",
+    "sosa:observedProperty",
+    "sosa:observes",
+    "sosa:phenomenonTime",
+    "sosa:resultTime",
+    "sosa:usedProcedure"
+   ],
+   "evidence": [
+    "https://github.com/dhuzard/HCMO/blob/af55e6ed80186c2e80efdb57092f97959793d70e/ontology/modules/hcm-obs.ttl",
+    "https://github.com/dhuzard/HCMO/blob/af55e6ed80186c2e80efdb57092f97959793d70e/ontology/modules/hcm-tech.ttl",
+    "https://github.com/dhuzard/HCMO/blob/af55e6ed80186c2e80efdb57092f97959793d70e/shapes/profiles/bfo-sosa-bridge-shapes.ttl",
+    "https://github.com/dhuzard/HCMO/blob/af55e6ed80186c2e80efdb57092f97959793d70e/queries/cq-environment-spec-observation.rq",
+    "https://github.com/dhuzard/HCMO/blob/af55e6ed80186c2e80efdb57092f97959793d70e/examples/abox-minimal.ttl"
+   ],
+   "status": "draft",
+   "edition": "2023",
+   "ontology": [
+    {
+     "text": "HCMO — Home-Cage Monitoring Ontology",
+     "href": "https://github.com/dhuzard/HCMO"
+    }
+   ]
+  },
+  {
+   "id": "eautonome",
+   "editors": false,
+   "description": "An OWL ontology for residential water end-use monitoring, developed for the Eautonome graywater monitoring system. It reuses SOSA/SSN for observations, sensors, platforms and deployments, aligns it with ETSI SAREF4WATR, and comes with SHACL shapes, two example observation datasets in JSON-LD and thirteen evaluation SPARQL queries.",
+   "source": [
+    "Erdem Önal, LEESU, École nationale des ponts et chaussées (ENPC), Institut Polytechnique de Paris; Eautonome graywater monitoring system of the OPUR research programme"
+   ],
+   "last_use": "2026-10-07",
+   "repository": "Eautonome/eautonome",
+   "commit": "9b40c5b94e7c0a99a81d5472d99b786a444b5d03",
+   "terms": [
+    "sosa:Deployment",
+    "sosa:FeatureOfInterest",
+    "sosa:Observation",
+    "sosa:ObservationCollection",
+    "sosa:ObservingProcedure",
+    "sosa:Platform",
+    "sosa:Property",
+    "sosa:Sensor",
+    "sosa:System",
+    "sosa:deployedOnPlatform",
+    "sosa:deployedSystem",
+    "sosa:forProperty",
+    "sosa:hasDeployment",
+    "sosa:hasFeatureOfInterest",
+    "sosa:hasMember",
+    "sosa:hasOperatingConditions",
+    "sosa:hasProperty",
+    "sosa:hasResult",
+    "sosa:hasSimpleResult",
+    "sosa:hasSubSystem",
+    "sosa:hasSystemCapability",
+    "sosa:hasUltimateFeatureOfInterest",
+    "sosa:hosts",
+    "sosa:implementedBy",
+    "sosa:implements",
+    "sosa:inDeployment",
+    "sosa:isFeatureOfInterestOf",
+    "sosa:isHostedBy",
+    "sosa:isObservedBy",
+    "sosa:madeBySensor",
+    "sosa:madeObservation",
+    "sosa:observedProperty",
+    "sosa:observes",
+    "sosa:phenomenonTime",
+    "sosa:resultTime",
+    "sosa:startTime",
+    "sosa:usedProcedure"
+   ],
+   "evidence": [
+    "https://github.com/Eautonome/eautonome/blob/9b40c5b94e7c0a99a81d5472d99b786a444b5d03/docs/ontology/eautonome.ttl",
+    "https://github.com/Eautonome/eautonome/blob/9b40c5b94e7c0a99a81d5472d99b786a444b5d03/docs/ontology/eautonome-shapes.ttl",
+    "https://github.com/Eautonome/eautonome/blob/9b40c5b94e7c0a99a81d5472d99b786a444b5d03/docs/data/shower-observations.jsonld",
+    "https://github.com/Eautonome/eautonome/blob/9b40c5b94e7c0a99a81d5472d99b786a444b5d03/queries/q01.rq"
+   ],
+   "status": "draft",
+   "edition": "2023",
+   "ontology": [
+    {
+     "text": "The Eautonome Ontology",
+     "href": "https://w3id.org/eautonome"
+    }
+   ]
+  },
+  {
+   "id": "edint-ontologia-calidad-aire",
+   "editors": false,
+   "description": "The air-quality specialisation of the EDINT Environmental Sensors ontology: an ontology header with an owl:imports of https://edint.es/def/medio-ambiente, example data and RML mappings for air-quality stations, sensors and observations (NO2, O3, PM10…) classified by SKOS vocabularies. SOSA terms reach it through the imported ontology and appear in its examples and mappings.",
+   "source": [
+    "Daniel Doña, Oscar Corcho, Edna Ruckhaus, EDINT data space (Espacio de Datos para las Infraestructuras Urbanas Inteligentes), published by FEMP; Ontology Engineering Group, Universidad Politécnica de Madrid"
+   ],
+   "last_use": "2026-12-03",
+   "repository": "EDINT-Ontologia/edint-ontologia-calidad-aire",
+   "commit": "06261575e34d3961e0fc1a955825b0fd86fb2808",
+   "terms": [
+    "sosa:hasFeatureOfInterest",
+    "sosa:hasResult",
+    "sosa:hasSimpleResult",
+    "sosa:hosts",
+    "sosa:isHostedBy",
+    "sosa:madeBySensor",
+    "sosa:observedProperty",
+    "sosa:observes",
+    "sosa:phenomenonTime"
+   ],
+   "evidence": [
+    "https://github.com/EDINT-Ontologia/edint-ontologia-calidad-aire/blob/06261575e34d3961e0fc1a955825b0fd86fb2808/examples/example1.ttl",
+    "https://github.com/EDINT-Ontologia/edint-ontologia-calidad-aire/blob/06261575e34d3961e0fc1a955825b0fd86fb2808/examples/example4.ttl",
+    "https://github.com/EDINT-Ontologia/edint-ontologia-calidad-aire/blob/06261575e34d3961e0fc1a955825b0fd86fb2808/mappings/yml/calidad_aire.yml",
+    "https://github.com/EDINT-Ontologia/edint-ontologia-calidad-aire/blob/06261575e34d3961e0fc1a955825b0fd86fb2808/mappings/mapping_doc/calidad_aire.ttl"
+   ],
+   "status": "draft",
+   "edition": "2023",
+   "ontology": [
+    {
+     "text": "EDINT Environmental Sensors Ontology, Air Quality Case (Calidad del Aire)",
+     "href": "https://github.com/EDINT-Ontologia/edint-ontologia-calidad-aire"
+    }
+   ]
+  },
+  {
+   "id": "edint-ontologia-climatologia",
+   "editors": false,
+   "description": "The climatology specialisation of the EDINT Environmental Sensors ontology: an ontology header with example data and RML mappings for meteorological stations, sensors and observations (wind speed, temperature…) classified by SKOS vocabularies. SOSA terms appear in its examples and mappings.",
+   "source": [
+    "Daniel Doña, Oscar Corcho, Edna Ruckhaus, EDINT data space (Espacio de Datos para las Infraestructuras Urbanas Inteligentes), published by FEMP; Ontology Engineering Group, Universidad Politécnica de Madrid"
+   ],
+   "last_use": "2026-12-03",
+   "repository": "EDINT-Ontologia/edint-ontologia-climatologia",
+   "commit": "96c6aa29dc6a2efdad5cdaff49a6d7840cf96c2b",
+   "terms": [
+    "sosa:hasFeatureOfInterest",
+    "sosa:hasResult",
+    "sosa:hosts",
+    "sosa:isHostedBy",
+    "sosa:madeBySensor",
+    "sosa:observedProperty",
+    "sosa:observes",
+    "sosa:phenomenonTime",
+    "sosa:resultTime"
+   ],
+   "evidence": [
+    "https://github.com/EDINT-Ontologia/edint-ontologia-climatologia/blob/96c6aa29dc6a2efdad5cdaff49a6d7840cf96c2b/examples/Example.ttl",
+    "https://github.com/EDINT-Ontologia/edint-ontologia-climatologia/blob/96c6aa29dc6a2efdad5cdaff49a6d7840cf96c2b/mappings/yml/climatologia.yml",
+    "https://github.com/EDINT-Ontologia/edint-ontologia-climatologia/blob/96c6aa29dc6a2efdad5cdaff49a6d7840cf96c2b/mappings/rml/mapping.ttl"
+   ],
+   "status": "draft",
+   "edition": "2023",
+   "ontology": [
+    {
+     "text": "EDINT Environmental Sensors Ontology, Climatology Case (Climatología)",
+     "href": "https://github.com/EDINT-Ontologia/edint-ontologia-climatologia"
+    }
+   ]
+  },
+  {
+   "id": "edint-ontologia-contaminacion-acustica",
+   "editors": false,
+   "description": "A lightweight extension of the EDINT Environmental Sensors ontology for noise-pollution measurements (sound pressure levels, ponderations, reference intervals), restricted to EDINT SKOS vocabularies. SOSA terms reach it through the imported ontology and appear in its example and mappings.",
+   "source": [
+    "Daniel Doña, Socorro Bernardos, Oscar Corcho, EDINT data space (Espacio de Datos para las Infraestructuras Urbanas Inteligentes), published by FEMP; Ontology Engineering Group, Universidad Politécnica de Madrid"
+   ],
+   "last_use": "2026-12-03",
+   "repository": "EDINT-Ontologia/edint-ontologia-contaminacion-acustica",
+   "commit": "9da5cade4e1a8c36211397819c608e755b049fb8",
+   "terms": [
+    "sosa:hasFeatureOfInterest",
+    "sosa:hasResult",
+    "sosa:isHostedBy",
+    "sosa:madeBySensor",
+    "sosa:observedProperty",
+    "sosa:observes",
+    "sosa:resultTime"
+   ],
+   "evidence": [
+    "https://github.com/EDINT-Ontologia/edint-ontologia-contaminacion-acustica/blob/9da5cade4e1a8c36211397819c608e755b049fb8/ontology/ontology.owl",
+    "https://github.com/EDINT-Ontologia/edint-ontologia-contaminacion-acustica/blob/9da5cade4e1a8c36211397819c608e755b049fb8/examples/example.ttl",
+    "https://github.com/EDINT-Ontologia/edint-ontologia-contaminacion-acustica/blob/9da5cade4e1a8c36211397819c608e755b049fb8/mappings/yml/contaminacion_acustica.yml"
+   ],
+   "status": "draft",
+   "edition": "2023",
+   "ontology": [
+    {
+     "text": "EDINT Noise Pollution Ontology (Contaminación Acústica)",
+     "href": "https://github.com/EDINT-Ontologia/edint-ontologia-contaminacion-acustica"
+    }
+   ]
+  },
+  {
+   "id": "edint-ontologia-fotovoltaica",
+   "editors": false,
+   "description": "An ontology for municipal photovoltaic installations and the measurement of the electricity they generate, consume, store and export to the grid, developed within the Spanish EDINT data space for smart urban infrastructures. Measurements follow the SOSA observation pattern. Documentation at https://edint.es/def/fotovoltaica.",
+   "source": [
+    "Daniel Doña, Oscar Corcho, Edna Ruckhaus, EDINT data space (Espacio de Datos para las Infraestructuras Urbanas Inteligentes), published by FEMP; Ontology Engineering Group, Universidad Politécnica de Madrid"
+   ],
+   "last_use": "2026-12-03",
+   "repository": "EDINT-Ontologia/edint-ontologia-fotovoltaica",
+   "commit": "93f909ad014a472d1ded90c6da569fef80ad141a",
+   "terms": [
+    "sosa:FeatureOfInterest",
+    "sosa:ObservableProperty",
+    "sosa:Observation",
+    "sosa:Sensor",
+    "sosa:hasFeatureOfInterest",
+    "sosa:hasResult",
+    "sosa:madeBySensor",
+    "sosa:observedProperty",
+    "sosa:observes",
+    "sosa:phenomenonTime",
+    "sosa:resultTime"
+   ],
+   "evidence": [
+    "https://github.com/EDINT-Ontologia/edint-ontologia-fotovoltaica/blob/93f909ad014a472d1ded90c6da569fef80ad141a/ontology/ontology.owl",
+    "https://github.com/EDINT-Ontologia/edint-ontologia-fotovoltaica/blob/93f909ad014a472d1ded90c6da569fef80ad141a/shapes/shapes.ttl",
+    "https://github.com/EDINT-Ontologia/edint-ontologia-fotovoltaica/blob/93f909ad014a472d1ded90c6da569fef80ad141a/examples/example.ttl",
+    "https://github.com/EDINT-Ontologia/edint-ontologia-fotovoltaica/blob/93f909ad014a472d1ded90c6da569fef80ad141a/mappings/mapping.yml",
+    "https://github.com/EDINT-Ontologia/edint-ontologia-fotovoltaica/blob/93f909ad014a472d1ded90c6da569fef80ad141a/requirements/FOT03.sparql"
+   ],
+   "status": "draft",
+   "edition": "2023",
+   "ontology": [
+    {
+     "text": "EDINT Photovoltaic System Ontology (Ontología de Fotovoltaica)",
+     "href": "https://github.com/EDINT-Ontologia/edint-ontologia-fotovoltaica"
+    }
+   ]
+  },
+  {
+   "id": "edint-ontologia-infraestructura",
+   "editors": false,
+   "description": "An ontology for the public and private facilities of a municipality (parking, libraries, health centres, schools…) and the sensors at their observation points (access, counting and traffic sensors), developed within the Spanish EDINT data space; several other EDINT ontologies are built on it. Sensor measurements follow the SOSA observation pattern. Documentation at https://edint.es/def/infraestructura.",
+   "source": [
+    "Daniel Doña, Oscar Corcho, Jhon Toledo, Edna Ruckhaus, EDINT data space (Espacio de Datos para las Infraestructuras Urbanas Inteligentes), published by FEMP; Ontology Engineering Group, Universidad Politécnica de Madrid"
+   ],
+   "last_use": "2026-12-03",
+   "repository": "EDINT-Ontologia/edint-ontologia-infraestructura",
+   "commit": "794c4d7cce323e3aee0c7773184b262fe3e03d1c",
+   "terms": [
+    "sosa:FeatureOfInterest",
+    "sosa:ObservableProperty",
+    "sosa:Observation",
+    "sosa:Sensor",
+    "sosa:hasFeatureOfInterest",
+    "sosa:hasSimpleResult",
+    "sosa:madeBySensor",
+    "sosa:observedProperty",
+    "sosa:observes",
+    "sosa:phenomenonTime",
+    "sosa:resultTime"
+   ],
+   "evidence": [
+    "https://github.com/EDINT-Ontologia/edint-ontologia-infraestructura/blob/794c4d7cce323e3aee0c7773184b262fe3e03d1c/ontology/ontology.owl",
+    "https://github.com/EDINT-Ontologia/edint-ontologia-infraestructura/blob/794c4d7cce323e3aee0c7773184b262fe3e03d1c/shapes/shapes.ttl",
+    "https://github.com/EDINT-Ontologia/edint-ontologia-infraestructura/blob/794c4d7cce323e3aee0c7773184b262fe3e03d1c/examples/example.ttl",
+    "https://github.com/EDINT-Ontologia/edint-ontologia-infraestructura/blob/794c4d7cce323e3aee0c7773184b262fe3e03d1c/requirements/INF38-a.sparql",
+    "https://github.com/EDINT-Ontologia/edint-ontologia-infraestructura/blob/794c4d7cce323e3aee0c7773184b262fe3e03d1c/requirements/INF09.sparql"
+   ],
+   "status": "draft",
+   "edition": "2023",
+   "ontology": [
+    {
+     "text": "EDINT Infrastructure Ontology (Ontología de Infraestructura)",
+     "href": "https://github.com/EDINT-Ontologia/edint-ontologia-infraestructura"
+    }
+   ]
+  },
+  {
+   "id": "edint-ontologia-medio-ambiente",
+   "editors": false,
+   "description": "A lightweight extension of SOSA for environmental measuring stations, sensors and observations in Spanish municipalities, with SKOS vocabularies (sensor types, environmental properties, features of interest) to specialise it per domain; developed within the EDINT data space. The air-quality, climatology and noise-pollution EDINT repositories are built on it. Documentation at https://edint.es/def/medio-ambiente.",
+   "source": [
+    "Daniel Doña, Oscar Corcho, Socorro Bernardos, Jhon Toledo, EDINT data space (Espacio de Datos para las Infraestructuras Urbanas Inteligentes), published by FEMP; Ontology Engineering Group, Universidad Politécnica de Madrid"
+   ],
+   "last_use": "2026-12-03",
+   "repository": "EDINT-Ontologia/edint-ontologia-medio-ambiente",
+   "commit": "7c847d4636671b732da157e02649f99e4510a86e",
+   "terms": [
+    "sosa:FeatureOfInterest",
+    "sosa:ObservableProperty",
+    "sosa:Observation",
+    "sosa:Platform",
+    "sosa:Sample",
+    "sosa:Sensor",
+    "sosa:hasFeatureOfInterest",
+    "sosa:hasProperty",
+    "sosa:hasResult",
+    "sosa:hasSimpleResult",
+    "sosa:hosts",
+    "sosa:isHostedBy",
+    "sosa:isSampleOf",
+    "sosa:madeBySensor",
+    "sosa:observedProperty",
+    "sosa:observes",
+    "sosa:phenomenonTime",
+    "sosa:resultTime"
+   ],
+   "evidence": [
+    "https://github.com/EDINT-Ontologia/edint-ontologia-medio-ambiente/blob/7c847d4636671b732da157e02649f99e4510a86e/ontology/ontology.owl",
+    "https://github.com/EDINT-Ontologia/edint-ontologia-medio-ambiente/blob/7c847d4636671b732da157e02649f99e4510a86e/shapes/shapes.ttl",
+    "https://github.com/EDINT-Ontologia/edint-ontologia-medio-ambiente/blob/7c847d4636671b732da157e02649f99e4510a86e/kos/skos-FeaturesOfInterest.ttl",
+    "https://github.com/EDINT-Ontologia/edint-ontologia-medio-ambiente/blob/7c847d4636671b732da157e02649f99e4510a86e/examples/example5.ttl",
+    "https://github.com/EDINT-Ontologia/edint-ontologia-medio-ambiente/blob/7c847d4636671b732da157e02649f99e4510a86e/mappings/rml/FEMP-medioAmbiente.ttl",
+    "https://github.com/EDINT-Ontologia/edint-ontologia-medio-ambiente/blob/7c847d4636671b732da157e02649f99e4510a86e/requirements/MED05.sparql"
+   ],
+   "status": "draft",
+   "edition": "2023",
+   "ontology": [
+    {
+     "text": "EDINT Environmental Sensors Ontology (Ontología de Medio Ambiente)",
+     "href": "https://github.com/EDINT-Ontologia/edint-ontologia-medio-ambiente"
+    }
+   ]
+  },
+  {
+   "id": "edint-ontologia-suministro",
+   "editors": false,
+   "description": "An ontology for the utilities (electricity, gas, water…) supplied to the infrastructure elements of a municipality and for the measurement of their consumption, developed within the Spanish EDINT data space. Consumption readings follow the SOSA observation pattern. Documentation at https://edint.es/def/suministro.",
+   "source": [
+    "Daniel Doña, Oscar Corcho, Jhon Toledo, EDINT data space (Espacio de Datos para las Infraestructuras Urbanas Inteligentes), published by FEMP; Ontology Engineering Group, Universidad Politécnica de Madrid"
+   ],
+   "last_use": "2026-12-03",
+   "repository": "EDINT-Ontologia/edint-ontologia-suministro",
+   "commit": "5653b8203bb704880ffa0d0a8ea46b7747033acf",
+   "terms": [
+    "sosa:FeatureOfInterest",
+    "sosa:ObservableProperty",
+    "sosa:Observation",
+    "sosa:Sensor",
+    "sosa:hasFeatureOfInterest",
+    "sosa:hasResult",
+    "sosa:madeBySensor",
+    "sosa:observedProperty",
+    "sosa:observes",
+    "sosa:phenomenonTime",
+    "sosa:resultTime"
+   ],
+   "evidence": [
+    "https://github.com/EDINT-Ontologia/edint-ontologia-suministro/blob/5653b8203bb704880ffa0d0a8ea46b7747033acf/ontology/ontology.owl",
+    "https://github.com/EDINT-Ontologia/edint-ontologia-suministro/blob/5653b8203bb704880ffa0d0a8ea46b7747033acf/shapes/shapes.ttl",
+    "https://github.com/EDINT-Ontologia/edint-ontologia-suministro/blob/5653b8203bb704880ffa0d0a8ea46b7747033acf/examples/example.ttl",
+    "https://github.com/EDINT-Ontologia/edint-ontologia-suministro/blob/5653b8203bb704880ffa0d0a8ea46b7747033acf/mappings/rml/mapping.ttl",
+    "https://github.com/EDINT-Ontologia/edint-ontologia-suministro/blob/5653b8203bb704880ffa0d0a8ea46b7747033acf/requirements/SUM06.sparql"
+   ],
+   "status": "draft",
+   "edition": "2023",
+   "ontology": [
+    {
+     "text": "EDINT Utilities Ontology (Ontología de Suministros)",
+     "href": "https://github.com/EDINT-Ontologia/edint-ontologia-suministro"
+    }
+   ]
+  },
+  {
    "id": "edint-ontologia-trafico",
    "editors": false,
    "description": "An ontology for vehicle-traffic data in cities — traffic measurements (intensity, density, occupancy), speed and access-control observations on specific vehicles, and planned or unplanned traffic incidents — developed within the Spanish EDINT data space for smart urban infrastructures; it is the successor of the deprecated Ciudades Abiertas traffic vocabulary. Documentation at https://edint.es/def/trafico.",
@@ -639,6 +1472,483 @@
     {
      "text": "EDINT Traffic Ontology (Ontología de Tráfico)",
      "href": "https://github.com/EDINT-Ontologia/edint-ontologia-trafico"
+    }
+   ]
+  },
+  {
+   "id": "edint-ontologia-vehiculos-compartidos",
+   "editors": false,
+   "description": "An ontology for shared-vehicle systems (station-based bicycles with sensors at the docks, and free-floating vehicles) and the trips made with them, developed within the Spanish EDINT data space as successor of a Ciudades Abiertas vocabulary. Dock and station occupancy follow the SOSA observation pattern. Documentation at https://edint.es/def/vehiculos-compartidos.",
+   "source": [
+    "Daniel Doña, Oscar Corcho, Jhon Toledo, EDINT data space (Espacio de Datos para las Infraestructuras Urbanas Inteligentes), published by FEMP; Ontology Engineering Group, Universidad Politécnica de Madrid"
+   ],
+   "last_use": "2026-12-03",
+   "repository": "EDINT-Ontologia/edint-ontologia-vehiculos-compartidos",
+   "commit": "0288787ecab1ce0ea8405459f3b500ea7535508e",
+   "terms": [
+    "sosa:FeatureOfInterest",
+    "sosa:ObservableProperty",
+    "sosa:Observation",
+    "sosa:Platform",
+    "sosa:Result",
+    "sosa:Sensor",
+    "sosa:hasFeatureOfInterest",
+    "sosa:hasResult",
+    "sosa:isHostedBy",
+    "sosa:madeBySensor",
+    "sosa:observedProperty",
+    "sosa:observes",
+    "sosa:phenomenonTime"
+   ],
+   "evidence": [
+    "https://github.com/EDINT-Ontologia/edint-ontologia-vehiculos-compartidos/blob/0288787ecab1ce0ea8405459f3b500ea7535508e/ontology/ontology.owl",
+    "https://github.com/EDINT-Ontologia/edint-ontologia-vehiculos-compartidos/blob/0288787ecab1ce0ea8405459f3b500ea7535508e/shapes/shapes.ttl",
+    "https://github.com/EDINT-Ontologia/edint-ontologia-vehiculos-compartidos/blob/0288787ecab1ce0ea8405459f3b500ea7535508e/examples/example.ttl",
+    "https://github.com/EDINT-Ontologia/edint-ontologia-vehiculos-compartidos/blob/0288787ecab1ce0ea8405459f3b500ea7535508e/requirements/VCOM14.sparql",
+    "https://github.com/EDINT-Ontologia/edint-ontologia-vehiculos-compartidos/blob/0288787ecab1ce0ea8405459f3b500ea7535508e/diagrams/diagrama-conceptual.xml"
+   ],
+   "status": "draft",
+   "edition": "2023",
+   "ontology": [
+    {
+     "text": "EDINT Shared Vehicle Systems Ontology (Ontología de Vehículos Compartidos)",
+     "href": "https://github.com/EDINT-Ontologia/edint-ontologia-vehiculos-compartidos"
+    }
+   ]
+  },
+  {
+   "id": "3d-csdm-common",
+   "editors": false,
+   "description": "The common model of the 3D Cadastral Survey Data Model (3D CSDM) as OGC Building Blocks: an annotated JSON schema with a JSON-LD context and SHACL rules, for the exchange of cadastral survey data between Australian and New Zealand jurisdictions. Survey observations are encoded as SOSA observation collections whose members carry the observed property, the result and the sensor.",
+   "source": [
+    "Roger Fraser, Rob Atkinson, ICSM (Intergovernmental Committee on Surveying and Mapping, Australia and New Zealand)"
+   ],
+   "last_use": "2024-07-25",
+   "repository": "icsm-au/3d-csdm-common",
+   "commit": "20ed46e2d8fb725bdcf9498a9052d794787c99ab",
+   "terms": [
+    "sosa:Observation",
+    "sosa:ObservationCollection",
+    "sosa:hasFeatureOfInterest",
+    "sosa:hasMember",
+    "sosa:hasResult",
+    "sosa:madeBySensor",
+    "sosa:observedProperty"
+   ],
+   "evidence": [
+    "https://github.com/icsm-au/3d-csdm-common/blob/20ed46e2d8fb725bdcf9498a9052d794787c99ab/_sources/csdm/features/SurveyObservations/context.jsonld",
+    "https://github.com/icsm-au/3d-csdm-common/blob/20ed46e2d8fb725bdcf9498a9052d794787c99ab/_sources/csdm/features/SurveyObservations/rules.shacl",
+    "https://github.com/icsm-au/3d-csdm-common/blob/20ed46e2d8fb725bdcf9498a9052d794787c99ab/_sources/csdm/shapes/vector_observations.shapes.ttl",
+    "https://github.com/icsm-au/3d-csdm-common/blob/20ed46e2d8fb725bdcf9498a9052d794787c99ab/_sources/csdm/shapes/container.shapes.ttl"
+   ],
+   "status": "draft",
+   "edition": "2023",
+   "ontology": [
+    {
+     "text": "3D Cadastral Survey Data Model (Common Model) – JSON encoding",
+     "href": "https://icsm-au.github.io/3d-csdm-common/"
+    }
+   ]
+  },
+  {
+   "id": "3d-csdm-profile-icsm",
+   "editors": false,
+   "description": "The ICSM common profile of the 3D Cadastral Survey Data Model, a JSON schema for exchanging cadastral survey data for plan submission in Australia and New Zealand, built as OGC Building Blocks with SHACL rules, vocabulary bindings and examples. Survey observations are modelled as SOSA observation collections.",
+   "source": [
+    "Rob Atkinson (main author); Roger Fraser; Nicholas Car, ICSM (Intergovernmental Committee on Surveying and Mapping, Australia and New Zealand)"
+   ],
+   "last_use": "2024-04-15",
+   "repository": "icsm-au/3d-csdm-profile-icsm",
+   "commit": "f85d5245f6cb589fde469ee8ccdede9e75bd1f8b",
+   "terms": [
+    "sosa:Observation",
+    "sosa:ObservationCollection",
+    "sosa:Procedure",
+    "sosa:Sensor",
+    "sosa:hasMember",
+    "sosa:hasResult",
+    "sosa:hasSimpleResult",
+    "sosa:madeBySensor",
+    "sosa:usedProcedure"
+   ],
+   "evidence": [
+    "https://github.com/icsm-au/3d-csdm-profile-icsm/blob/f85d5245f6cb589fde469ee8ccdede9e75bd1f8b/profiles/icsm-observation-properties.shacl",
+    "https://github.com/icsm-au/3d-csdm-profile-icsm/blob/f85d5245f6cb589fde469ee8ccdede9e75bd1f8b/profiles/icsm-vocab-bindings.ttl",
+    "https://github.com/icsm-au/3d-csdm-profile-icsm/blob/f85d5245f6cb589fde469ee8ccdede9e75bd1f8b/vocabs-uplift.yml",
+    "https://github.com/icsm-au/3d-csdm-profile-icsm/blob/f85d5245f6cb589fde469ee8ccdede9e75bd1f8b/_sources/icsm-3d/example.json"
+   ],
+   "status": "draft",
+   "edition": "2023",
+   "ontology": [
+    {
+     "text": "ICSM profile of the 3D CSDM (Cadastral Survey Data Model)",
+     "href": "https://icsm-au.github.io/3d-csdm-profile-icsm"
+    }
+   ]
+  },
+  {
+   "id": "3d-csdm-profile-nz",
+   "editors": false,
+   "description": "The New Zealand jurisdictional profile of the 3D CSDM, as OGC Building Blocks: it binds coded properties of the common model to New Zealand code lists and validates New Zealand examples. Among these bindings, sosa:usedProcedure on observation collections is bound to the New Zealand list of survey procedures, and the equipment and procedure code lists are typed as SOSA sensors and procedures.",
+   "source": [
+    "Rob Atkinson, Roger Fraser, ICSM (Intergovernmental Committee on Surveying and Mapping, Australia and New Zealand)"
+   ],
+   "last_use": "2024-04-19",
+   "repository": "icsm-au/3d-csdm-profile-nz",
+   "commit": "9f7bb31f360ee2be67bf432c8b2941cbad98f828",
+   "terms": [
+    "sosa:ObservationCollection",
+    "sosa:Procedure",
+    "sosa:Sensor",
+    "sosa:hasResult",
+    "sosa:madeBySensor",
+    "sosa:observedProperty",
+    "sosa:usedProcedure"
+   ],
+   "evidence": [
+    "https://github.com/icsm-au/3d-csdm-profile-nz/blob/9f7bb31f360ee2be67bf432c8b2941cbad98f828/profiles/nz-vocab-bindings.ttl",
+    "https://github.com/icsm-au/3d-csdm-profile-nz/blob/9f7bb31f360ee2be67bf432c8b2941cbad98f828/vocabs-uplift.yml",
+    "https://github.com/icsm-au/3d-csdm-profile-nz/blob/9f7bb31f360ee2be67bf432c8b2941cbad98f828/_sources/nz/examples/observations.json"
+   ],
+   "status": "draft",
+   "edition": "2023",
+   "ontology": [
+    {
+     "text": "New Zealand profile of the 3D Cadastral Survey Data Model",
+     "href": "https://icsm-au.github.io/3d-csdm-profile-nz"
+    }
+   ]
+  },
+  {
+   "id": "3d-csdm-profile-vic",
+   "editors": false,
+   "description": "The Victoria jurisdictional profile of the 3D CSDM, as OGC Building Blocks: it binds coded properties of the common model to Victoria code lists and validates Victoria examples. Among these bindings, sosa:usedProcedure on observation collections is bound to the Victoria list of survey procedures, and the equipment and procedure code lists are typed as SOSA sensors and procedures.",
+   "source": [
+    "Rob Atkinson, Roger Fraser, ICSM (Intergovernmental Committee on Surveying and Mapping, Australia and New Zealand)"
+   ],
+   "last_use": "2024-04-18",
+   "repository": "icsm-au/3d-csdm-profile-vic",
+   "commit": "008887c1c9b986f28af93b03d1bfc1a97ab8b196",
+   "terms": [
+    "sosa:ObservationCollection",
+    "sosa:Procedure",
+    "sosa:Sensor",
+    "sosa:hasResult",
+    "sosa:madeBySensor",
+    "sosa:observedProperty",
+    "sosa:usedProcedure"
+   ],
+   "evidence": [
+    "https://github.com/icsm-au/3d-csdm-profile-vic/blob/008887c1c9b986f28af93b03d1bfc1a97ab8b196/profiles/vic-vocab-bindings.ttl",
+    "https://github.com/icsm-au/3d-csdm-profile-vic/blob/008887c1c9b986f28af93b03d1bfc1a97ab8b196/vocabs-uplift.yml",
+    "https://github.com/icsm-au/3d-csdm-profile-vic/blob/008887c1c9b986f28af93b03d1bfc1a97ab8b196/_sources/vic/examples/observations.json"
+   ],
+   "status": "draft",
+   "edition": "2023",
+   "ontology": [
+    {
+     "text": "Victoria profile of the 3D Cadastral Survey Data Model",
+     "href": "https://icsm-au.github.io/3d-csdm-profile-vic"
+    }
+   ]
+  },
+  {
+   "id": "3d-csdm-profile-wa",
+   "editors": false,
+   "description": "The Western Australia profile of the 3D Cadastral Survey Data Model, built as OGC Building Blocks on the ICSM common profile, with vocabulary bindings, SHACL rules and examples of WA cadastral survey plans in which survey observations are SOSA observation collections.",
+   "source": [
+    "Rob Atkinson (main author); Roger Fraser, ICSM (Intergovernmental Committee on Surveying and Mapping); Landgate / Western Australia"
+   ],
+   "last_use": "2024-04-19",
+   "repository": "icsm-au/3d-csdm-profile-wa",
+   "commit": "ae7c5c199af642fecb1fbb48b68717c0ee6b0690",
+   "terms": [
+    "sosa:ObservationCollection",
+    "sosa:Procedure",
+    "sosa:Sensor",
+    "sosa:madeBySensor",
+    "sosa:usedProcedure"
+   ],
+   "evidence": [
+    "https://github.com/icsm-au/3d-csdm-profile-wa/blob/ae7c5c199af642fecb1fbb48b68717c0ee6b0690/profiles/wa-vocab-bindings.ttl",
+    "https://github.com/icsm-au/3d-csdm-profile-wa/blob/ae7c5c199af642fecb1fbb48b68717c0ee6b0690/profiles/wa-vocab-bindings.csv.json",
+    "https://github.com/icsm-au/3d-csdm-profile-wa/blob/ae7c5c199af642fecb1fbb48b68717c0ee6b0690/vocabs-uplift.yml",
+    "https://github.com/icsm-au/3d-csdm-profile-wa/blob/ae7c5c199af642fecb1fbb48b68717c0ee6b0690/_sources/wa/examples/observations.json"
+   ],
+   "status": "draft",
+   "edition": "2023",
+   "ontology": [
+    {
+     "text": "WA profile of the 3D CSDM (Cadastral Survey Data Model)",
+     "href": "https://icsm-au.github.io/3d-csdm-profile-wa"
+    }
+   ]
+  },
+  {
+   "id": "OIM",
+   "editors": false,
+   "description": "The Ocean Information Model of the ILIAD Digital Twins of the Ocean project: a cross-domain ontology (shared with AD4GD GDIM and the DEMETER AIM), ocean-specific ontologies, a profile and JSON-LD contexts. Ocean observations and observed properties are modelled with SOSA/SSN.",
+   "source": [
+    "Raul Palma (main author); Rob Atkinson; Piotr Zaborowski, ILIAD Digital Twin of the Ocean project (Horizon 2020); PSNC"
+   ],
+   "last_use": "2026-10-08",
+   "repository": "ILIAD-ocean-twin/OIM",
+   "commit": "3ea55ccf386d000665c4af1e0d7ba8be414ddeea",
+   "terms": [
+    "sosa:FeatureOfInterest",
+    "sosa:Observation",
+    "sosa:Result",
+    "sosa:Sensor",
+    "sosa:hasFeatureOfInterest",
+    "sosa:hasSimpleResult",
+    "sosa:isFeatureOfInterestOf",
+    "sosa:madeBySensor",
+    "sosa:madeObservation",
+    "sosa:observedProperty",
+    "sosa:resultTime",
+    "ssn:System",
+    "ssn:hasProperty"
+   ],
+   "evidence": [
+    "https://github.com/ILIAD-ocean-twin/OIM/blob/3ea55ccf386d000665c4af1e0d7ba8be414ddeea/oceanProperty.ttl",
+    "https://github.com/ILIAD-ocean-twin/OIM/blob/3ea55ccf386d000665c4af1e0d7ba8be414ddeea/oceanCommon.ttl",
+    "https://github.com/ILIAD-ocean-twin/OIM/blob/3ea55ccf386d000665c4af1e0d7ba8be414ddeea/extensions/jellyfish.ttl"
+   ],
+   "status": "draft",
+   "edition": "2023",
+   "ontology": [
+    {
+     "text": "ILIAD Ocean Information Model (OIM)",
+     "href": "https://github.com/ILIAD-ocean-twin/OIM"
+    }
+   ]
+  },
+  {
+   "id": "OSLOthema-SSNSOSA-VL",
+   "editors": false,
+   "description": "The OSLO thematic standard SSN SOSA VL of the Flemish Government, under development: a Flemish profile of SOSA/SSN, combined with PROV-O, QUDT, P-Plan and GeoSPARQL, for sensor, observation, sampling and actuation data. The repository holds about twenty worked data examples from Flemish domains (noise monitoring, water quality, groundwater, sewer overflows, permits, energy management, a brownie recipe as a teaching case), with converters, SPARQL queries, modelling rules as SHACL shapes and small domain ontologies built on SOSA.",
+   "source": [
+    "Gérard Dubois (GitHub gezever, main committer); Pieter Fannes; also Yaron Dassonneville, Michaelbezoen (account), Maxim Van de Wynckel, Kristof Vandenbroucke, Agentschap Digitaal Vlaanderen (Flemish Government, OSLO programme); several examples come from Departement Omgeving"
+   ],
+   "last_use": "2026-11-13",
+   "repository": "Informatievlaanderen/OSLOthema-SSNSOSA-VL",
+   "commit": "8ac41b75d146cebf0fc16e14b763f64aaff508f5",
+   "terms": [
+    "sosa:ActuatingProcedure",
+    "sosa:Actuation",
+    "sosa:ActuationCollection",
+    "sosa:Actuator",
+    "sosa:Deployment",
+    "sosa:Execution",
+    "sosa:ExecutionCollection",
+    "sosa:FeatureOfInterest",
+    "sosa:ObservableProperty",
+    "sosa:Observation",
+    "sosa:ObservationCollection",
+    "sosa:ObservingProcedure",
+    "sosa:Platform",
+    "sosa:Procedure",
+    "sosa:Property",
+    "sosa:Result",
+    "sosa:Sample",
+    "sosa:SampleCollection",
+    "sosa:Sampler",
+    "sosa:Sampling",
+    "sosa:SamplingProcedure",
+    "sosa:Sensor",
+    "sosa:SpatialSample",
+    "sosa:Stimulus",
+    "sosa:System",
+    "sosa:actsOn",
+    "sosa:actsOnProperty",
+    "sosa:deployedAsset",
+    "sosa:deployedOnPlatform",
+    "sosa:deployedSystem",
+    "sosa:endTime",
+    "sosa:hasDeployment",
+    "sosa:hasFeatureOfInterest",
+    "sosa:hasInput",
+    "sosa:hasInputValue",
+    "sosa:hasMember",
+    "sosa:hasOutput",
+    "sosa:hasProcedure",
+    "sosa:hasProperty",
+    "sosa:hasResult",
+    "sosa:hasSample",
+    "sosa:hasSimpleResult",
+    "sosa:hasSubSystem",
+    "sosa:hasUltimateFeatureOfInterest",
+    "sosa:hosts",
+    "sosa:implementedBy",
+    "sosa:implements",
+    "sosa:inDeployment",
+    "sosa:inputFor",
+    "sosa:isDetectedBy",
+    "sosa:isFeatureOfInterestOf",
+    "sosa:isHostedBy",
+    "sosa:isMemberOf",
+    "sosa:isObservedBy",
+    "sosa:isPropertyOf",
+    "sosa:isProxyFor",
+    "sosa:isResultOf",
+    "sosa:isSampleOf",
+    "sosa:isSubSystemOf",
+    "sosa:madeByActuator",
+    "sosa:madeBySampler",
+    "sosa:madeBySensor",
+    "sosa:madeObservation",
+    "sosa:observedProperty",
+    "sosa:observes",
+    "sosa:outputFor",
+    "sosa:phenomenonTime",
+    "sosa:relatedObservation",
+    "sosa:resultTime",
+    "sosa:startTime",
+    "sosa:systemDeployment",
+    "sosa:usedProcedure",
+    "sosa:wasOriginatedBy",
+    "ssn:Deployment",
+    "ssn:Input",
+    "ssn:Property",
+    "ssn:Stimulus",
+    "ssn:System",
+    "ssn:deployedOnPlatform",
+    "ssn:deployedSystem",
+    "ssn:hasDeployment",
+    "ssn:hasInput",
+    "ssn:hasProperty",
+    "ssn:hasSubSystem",
+    "ssn:implementedBy",
+    "ssn:implements",
+    "ssn:inDeployment"
+   ],
+   "evidence": [
+    "https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/8ac41b75d146cebf0fc16e14b763f64aaff508f5/src/main/input/geluidsmeetnet/geluidsmeetnet.ttl",
+    "https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/8ac41b75d146cebf0fc16e14b763f64aaff508f5/oslo-ld-kit/rules/ssn-sosa-rules.ttl",
+    "https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/8ac41b75d146cebf0fc16e14b763f64aaff508f5/src/main/resources/be/vlaanderen/data/ns/waterkwaliteit/waterkwaliteit.ttl",
+    "https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/8ac41b75d146cebf0fc16e14b763f64aaff508f5/src/main/input/Nigella-Lawson-Brownies/Nigella-Lawson-Brownies.ttl",
+    "https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/8ac41b75d146cebf0fc16e14b763f64aaff508f5/src/main/input/elf/scripts/elf_to_rdf.py",
+    "https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL/blob/8ac41b75d146cebf0fc16e14b763f64aaff508f5/src/main/input/grondwaterpeilmetingen/bash/query.sparql"
+   ],
+   "status": "draft",
+   "edition": "2023",
+   "ontology": [
+    {
+     "text": "OSLO SSN SOSA VL (Flemish standard for sensors, observations, sampling and actuators)",
+     "href": "https://github.com/Informatievlaanderen/OSLOthema-SSNSOSA-VL"
+    }
+   ]
+  },
+  {
+   "id": "purl-eu-generated",
+   "editors": false,
+   "description": "The generated publication site, served under purl.eu, of OSLO data specifications made with the OSLO toolchain of the Flemish Government: application profiles and vocabularies for Air and Water (Core, Air, Water), consent, mobility and NeTEx Belgium. The Air and Water profiles (draft of 2021-04-16 and candidate standard of 2021-10-01) are based on SOSA/SSN for observations and sensors.",
+   "source": [
+    "Editors of the profiles: Michiel De Keyzer and Kevin Haleydt (PwC Belgium), Geert Thijs (Digitaal Vlaanderen); 420 of 423 commits by the account \"Circle CI Builder\", Digitaal Vlaanderen (Informatie Vlaanderen), OSLO toolchain"
+   ],
+   "last_use": "2025-05-28",
+   "repository": "Informatievlaanderen/purl-eu-generated",
+   "commit": "bcac2de5638dc3ea9bb4b0a7396087e74d49d01f",
+   "terms": [
+    "sosa:ObservationCollection",
+    "sosa:Platform",
+    "sosa:Procedure",
+    "sosa:Sampler",
+    "sosa:Sampling",
+    "sosa:Sensor",
+    "sosa:hasFeatureOfInterest",
+    "sosa:hasMember",
+    "sosa:hasResult",
+    "sosa:hasSimpleResult",
+    "sosa:hasUltimateFeatureOfInterest",
+    "sosa:hosts",
+    "sosa:isHostedBy",
+    "sosa:isObservedBy",
+    "sosa:isResultOf",
+    "sosa:madeBySampler",
+    "sosa:madeBySensor",
+    "sosa:madeObservation",
+    "sosa:madeSampling",
+    "sosa:observedProperty",
+    "sosa:observes",
+    "sosa:phenomenonTime",
+    "sosa:resultTime",
+    "sosa:usedProcedure",
+    "ssn-system:Accuracy",
+    "ssn-system:BatteryLifetime",
+    "ssn-system:Condition",
+    "ssn-system:DetectionLimit",
+    "ssn-system:Drift",
+    "ssn-system:Frequency",
+    "ssn-system:Latency",
+    "ssn-system:MaintenanceSchedule",
+    "ssn-system:MeasurementRange",
+    "ssn-system:OperatingPowerRange",
+    "ssn-system:OperatingRange",
+    "ssn-system:Precision",
+    "ssn-system:Resolution",
+    "ssn-system:ResponseTime",
+    "ssn-system:Selectivity",
+    "ssn-system:Sensitivity",
+    "ssn-system:SurvivalProperty",
+    "ssn-system:SurvivalRange",
+    "ssn-system:SystemCapability",
+    "ssn-system:SystemLifetime",
+    "ssn-system:SystemProperty",
+    "ssn-system:hasOperatingProperty",
+    "ssn-system:hasOperatingRange",
+    "ssn-system:hasSurvivalProperty",
+    "ssn-system:hasSurvivalRange",
+    "ssn-system:hasSystemCapability",
+    "ssn-system:hasSystemProperty",
+    "ssn-system:inCondition",
+    "ssn:implementedBy",
+    "ssn:implements"
+   ],
+   "evidence": [
+    "https://github.com/Informatievlaanderen/purl-eu-generated/blob/bcac2de5638dc3ea9bb4b0a7396087e74d49d01f/doc/applicationprofile/AirAndWater/Core/shacl/OSLO-airAndWater-Core-ap-SHACL.ttl",
+    "https://github.com/Informatievlaanderen/purl-eu-generated/blob/bcac2de5638dc3ea9bb4b0a7396087e74d49d01f/ns/core.ttl",
+    "https://github.com/Informatievlaanderen/purl-eu-generated/blob/bcac2de5638dc3ea9bb4b0a7396087e74d49d01f/doc/applicationprofile/AirAndWater/Air/shacl/OSLO-airAndWater-Air-ap-SHACL.ttl"
+   ],
+   "status": "draft",
+   "edition": "2023",
+   "ontology": [
+    {
+     "text": "OSLO Air and Water application profiles and vocabularies (generated publication site for purl.eu)",
+     "href": "https://github.com/Informatievlaanderen/purl-eu-generated"
+    }
+   ]
+  },
+  {
+   "id": "dmdo",
+   "editors": true,
+   "description": "DMDO aligns and connects the hazard and disaster datasets of the KnowWhereGraph knowledge graph (droughts, hurricanes, wildfires…), with a hazard event module that organises observational data largely by reusing SOSA, and a module for disaster-related properties.",
+   "source": [
+    "Shirly Stephen, Kitty Currier (kcurrier), KnowWhereGraph project"
+   ],
+   "last_use": "2024-04-23",
+   "repository": "KnowWhereGraph/dmdo",
+   "commit": "c2391d57ccc80484da85a95beaac86ab36064387",
+   "terms": [
+    "sosa:FeatureOfInterest",
+    "sosa:ObservableProperty",
+    "sosa:Observation",
+    "sosa:hasFeatureOfInterest",
+    "sosa:hasUltimateFeatureOfInterest",
+    "sosa:observedProperty",
+    "ssn:hasProperty",
+    "ssn:isPropertyOf"
+   ],
+   "evidence": [
+    "https://github.com/KnowWhereGraph/dmdo/blob/c2391d57ccc80484da85a95beaac86ab36064387/modules/disaster-event-module/disaster-event-module-extensions.ttl",
+    "https://github.com/KnowWhereGraph/dmdo/blob/c2391d57ccc80484da85a95beaac86ab36064387/modules/disaster-properties-module/disaster-properties-ontology.ttl"
+   ],
+   "status": "draft",
+   "edition": "2023",
+   "ontology": [
+    {
+     "text": "Disaster Management Domain Ontology (DMDO)",
+     "href": "https://github.com/KnowWhereGraph/dmdo"
     }
    ]
   },
@@ -726,6 +2036,36 @@
    ]
   },
   {
+   "id": "geosamples-model",
+   "editors": false,
+   "description": "A model of the physical attributes and important relationships of geological samples (v0.1.1, 2024), published at https://linked.data.gov.au/def/geosamples. It follows the SOSA sample pattern, with guidance on describing samples, sample collections, sampling events and methods with SOSA.",
+   "source": [
+    "Nicholas Car (all 9 commits; README contact), KurrawongAI; publisher in the model: Geological Survey of Western Australia (GSWA)"
+   ],
+   "last_use": "2024-09-16",
+   "repository": "Kurrawong/geosamples-model",
+   "commit": "9c124bb7641f3d97efdb9e66015380caf98f932c",
+   "terms": [
+    "sosa:Sample",
+    "sosa:SampleCollection",
+    "sosa:Sampling",
+    "sosa:isResultOf",
+    "sosa:isSampleOf",
+    "sosa:usedProcedure"
+   ],
+   "evidence": [
+    "https://github.com/Kurrawong/geosamples-model/blob/9c124bb7641f3d97efdb9e66015380caf98f932c/model.ttl"
+   ],
+   "status": "draft",
+   "edition": "2023",
+   "ontology": [
+    {
+     "text": "Geosamples model",
+     "href": "https://linked.data.gov.au/def/geosamples"
+    }
+   ]
+  },
+  {
    "id": "drone",
    "editors": false,
    "description": "DRONE is a modular ontology (RDFS-Plus with selected OWL 2 constructs) for scientific drone operations, developed for the Linked-Data API for Networked DRoneS (LANDRS), with modules for equipment, activities and missions, SHACL shapes and alignments to PROV-O, GeoSPARQL, OWL-Time and DCAT.",
@@ -752,6 +2092,365 @@
     {
      "text": "LANDRS Drone Ontology (DRONE)",
      "href": "https://github.com/landrs-toolkit/drone"
+    }
+   ]
+  },
+  {
+   "id": "oslo-ld-kit",
+   "editors": false,
+   "description": "A reusable kit, born in the OSLOthema-SSNSOSA-VL project, packaging the knowledge behind the Flemish OSLO SSN/SOSA data examples: a modelling guide (SSN/SOSA rules R1–R18, patterns), Claude Code skills for writing examples and mappings, the enforceable rules as SHACL shapes, and a register of known alignment modules.",
+   "source": [
+    "Gérard Dubois (GitHub gezever), Departement Omgeving, Flemish Government (milieuinfo)"
+   ],
+   "last_use": "2026-10-24",
+   "repository": "milieuinfo/oslo-ld-kit",
+   "commit": "225ce9411d3e992826096bd75b76463ebaafc020",
+   "terms": [
+    "sosa:Actuation",
+    "sosa:Actuator",
+    "sosa:Execution",
+    "sosa:FeatureOfInterest",
+    "sosa:Observation",
+    "sosa:ObservationCollection",
+    "sosa:Platform",
+    "sosa:Sample",
+    "sosa:Sampler",
+    "sosa:Sampling",
+    "sosa:Sensor",
+    "sosa:SpatialSample",
+    "sosa:System",
+    "sosa:actsOnProperty",
+    "sosa:hasFeatureOfInterest",
+    "sosa:hasInput",
+    "sosa:hasInputValue",
+    "sosa:hasMember",
+    "sosa:hasResult",
+    "sosa:hasSimpleResult",
+    "sosa:isSampleOf",
+    "sosa:madeBySensor",
+    "sosa:observedProperty",
+    "sosa:phenomenonTime",
+    "sosa:relatedObservation",
+    "sosa:resultTime",
+    "sosa:usedProcedure"
+   ],
+   "evidence": [
+    "https://github.com/milieuinfo/oslo-ld-kit/blob/225ce9411d3e992826096bd75b76463ebaafc020/rules/ssn-sosa-rules.ttl"
+   ],
+   "status": "draft",
+   "edition": "2023",
+   "ontology": [
+    {
+     "text": "oslo-ld-kit",
+     "href": "https://github.com/milieuinfo/oslo-ld-kit"
+    }
+   ]
+  },
+  {
+   "id": "milieuinfo-RIE-IEPR",
+   "editors": false,
+   "description": "The RIE-IEPR data model of the Flemish Department of Environment describes industrial installations, their operators, emission points, measuring points and emission observations, for a data lake and an LDES server. The RIEPR ontology specialises SOSA/SSN classes and properties, and the repository also holds the conversion pipeline (Scala, SPARQL CONSTRUCT) that turns the IMJV emission declarations into SOSA/SSN data.",
+   "source": [
+    "Gérard Dubois (gezever), Maxim Van de Wynckel, Departement Omgeving, Flemish Government (milieuinfo)"
+   ],
+   "last_use": "2026-12-07",
+   "repository": "milieuinfo/RIE-IEPR",
+   "commit": "fcf5c9e3a11a849988d923e334d724aac7c35e6a",
+   "terms": [
+    "sosa:Deployment",
+    "sosa:Execution",
+    "sosa:FeatureOfInterest",
+    "sosa:ObservableProperty",
+    "sosa:Observation",
+    "sosa:ObservingProcedure",
+    "sosa:Platform",
+    "sosa:Procedure",
+    "sosa:Property",
+    "sosa:Result",
+    "sosa:Sample",
+    "sosa:Sensor",
+    "sosa:System",
+    "sosa:deployedAsset",
+    "sosa:deployedOnPlatform",
+    "sosa:endTime",
+    "sosa:hasFeatureOfInterest",
+    "sosa:hasResult",
+    "sosa:hasSubSystem",
+    "sosa:hosts",
+    "sosa:implements",
+    "sosa:isFeatureOfInterestOf",
+    "sosa:isHostedBy",
+    "sosa:isProxyFor",
+    "sosa:isResultOf",
+    "sosa:madeBySensor",
+    "sosa:observedProperty",
+    "sosa:phenomenonTime",
+    "sosa:resultTime",
+    "sosa:startTime",
+    "sosa:usedProcedure",
+    "ssn:Deployment",
+    "ssn:Property",
+    "ssn:System",
+    "ssn:deployedOnPlatform",
+    "ssn:deployedSystem",
+    "ssn:hasDeployment",
+    "ssn:hasProperty",
+    "ssn:hasSubSystem",
+    "ssn:implementedBy",
+    "ssn:implements",
+    "ssn:inDeployment"
+   ],
+   "evidence": [
+    "https://github.com/milieuinfo/RIE-IEPR/blob/fcf5c9e3a11a849988d923e334d724aac7c35e6a/src/main/resources/be/vlaanderen/omgeving/riepr/data/ns/riepr/riepr.ttl",
+    "https://github.com/milieuinfo/RIE-IEPR/blob/fcf5c9e3a11a849988d923e334d724aac7c35e6a/src/main/input/imjv-transformed/code/construct_execution.rq",
+    "https://github.com/milieuinfo/RIE-IEPR/blob/fcf5c9e3a11a849988d923e334d724aac7c35e6a/src/main/input/imjv-transformed/mjv_execution.ttl",
+    "https://github.com/milieuinfo/RIE-IEPR/blob/fcf5c9e3a11a849988d923e334d724aac7c35e6a/src/main/input/imjv-transformed/mjv_deployment.ttl",
+    "https://github.com/milieuinfo/RIE-IEPR/blob/fcf5c9e3a11a849988d923e334d724aac7c35e6a/src/main/input/bedrijf/01-exploitant-deployment-platform-system-plan-observation.ttl"
+   ],
+   "status": "draft",
+   "edition": "2023",
+   "ontology": [
+    {
+     "text": "RIE-IEPR data model (Register of Installations and Emissions / Integrated Environmental Permit Register)",
+     "href": "https://github.com/milieuinfo/RIE-IEPR"
+    }
+   ]
+  },
+  {
+   "id": "fdri-ontology",
+   "editors": false,
+   "description": "The metadata ontology of the UK Floods and Drought Research Infrastructure (FDRI), for environmental monitoring sites, platforms, sensors, deployments, datasets and sensor calibration. It builds on SOSA/SSN, the SSN system capabilities module and the SSN extensions, and is documented with sample JSON-LD data.",
+   "source": [
+    "Kal Ahmed (main author), Dave Reynolds, Simon Stanley, UK Centre for Ecology & Hydrology (UKCEH), Floods and Drought Research Infrastructure (FDRI) project"
+   ],
+   "last_use": "2026-11-30",
+   "repository": "NERC-CEH/fdri-ontology",
+   "commit": "d53f8d5b69ec7fe63ffa76c24bbff45a93ad9aff",
+   "terms": [
+    "sosa:ObservableProperty",
+    "sosa:Observation",
+    "sosa:Platform",
+    "sosa:Sample",
+    "sosa:Sensor",
+    "sosa:hasFeatureOfInterest",
+    "sosa:hasUltimateFeatureOfInterest",
+    "sosa:hosts",
+    "sosa:isFeatureOfInterestOf",
+    "sosa:observedProperty",
+    "sosa:observes",
+    "ssn-system:Condition",
+    "ssn-system:OperatingRange",
+    "ssn-system:SurvivalRange",
+    "ssn-system:SystemCapability",
+    "ssn-system:SystemProperty",
+    "ssn-system:hasOperatingProperty",
+    "ssn-system:hasOperatingRange",
+    "ssn-system:hasSurvivalProperty",
+    "ssn-system:hasSurvivalRange",
+    "ssn-system:hasSystemCapability",
+    "ssn:Deployment",
+    "ssn:System",
+    "ssn:deployedOnPlatform",
+    "ssn:deployedSystem",
+    "ssn:hasSubSystem",
+    "ssn:implements",
+    "ssn:wasOriginatedBy"
+   ],
+   "evidence": [
+    "https://github.com/NERC-CEH/fdri-ontology/blob/d53f8d5b69ec7fe63ffa76c24bbff45a93ad9aff/owl/fdri-metadata.ttl",
+    "https://github.com/NERC-CEH/fdri-ontology/blob/d53f8d5b69ec7fe63ffa76c24bbff45a93ad9aff/samples/id/system-capability/hmp155.jsonld",
+    "https://github.com/NERC-CEH/fdri-ontology/blob/d53f8d5b69ec7fe63ffa76c24bbff45a93ad9aff/schema/fdri.recordspec.yaml"
+   ],
+   "status": "draft",
+   "edition": "2023",
+   "ontology": [
+    {
+     "text": "FDRI Metadata Ontology",
+     "href": "http://NERC-CEH.github.io/fdri-ontology/"
+    }
+   ]
+  },
+  {
+   "id": "bblocks-heritage",
+   "editors": true,
+   "description": "A register of OGC Blocks for cultural heritage data (heritage objects, places, actors, events, digital representations, provenance, sensor observations), each with a JSON Schema, a JSON-LD context and SHACL shapes, aligned to CIDOC-CRM and the Heritage Digital Twin Ontology. For sensor observations, SOSA/SSN terms are reused.",
+   "source": [
+    "Alejandro Villar (also as avillar), Open Geospatial Consortium (ogcincubator); origin in the HERITALISE project (Horizon Europe grant 101158081)"
+   ],
+   "last_use": "2026-12-09",
+   "repository": "ogcincubator/bblocks-heritage",
+   "commit": "04b6ef5595a9fba2d20a44bad998696a0cfe620a",
+   "terms": [
+    "sosa:ObservableProperty",
+    "sosa:Observation",
+    "sosa:Sensor",
+    "sosa:hasFeatureOfInterest",
+    "sosa:observes"
+   ],
+   "evidence": [
+    "https://github.com/ogcincubator/bblocks-heritage/blob/04b6ef5595a9fba2d20a44bad998696a0cfe620a/_sources/observation/shapes.shacl",
+    "https://github.com/ogcincubator/bblocks-heritage/blob/04b6ef5595a9fba2d20a44bad998696a0cfe620a/_sources/monitoring-point/shapes.shacl",
+    "https://github.com/ogcincubator/bblocks-heritage/blob/04b6ef5595a9fba2d20a44bad998696a0cfe620a/_sources/monitoring-threshold/shapes.shacl"
+   ],
+   "status": "draft",
+   "edition": "2023",
+   "ontology": [
+    {
+     "text": "Heritage building blocks (OGC Blocks register for cultural heritage)",
+     "href": "https://github.com/ogcincubator/bblocks-heritage"
+    }
+   ]
+  },
+  {
+   "id": "bblocks-seadots",
+   "editors": true,
+   "description": "A register of OGC Building Blocks (JSON Schemas, JSON-LD contexts, ontologies, SHACL rules, examples and transforms) defining the interoperability specifications of the SeaDOTs marine Digital Twin demonstrators. Observed properties, indicators and observations are based on SOSA/SSN through the ILIAD Ocean Information Model.",
+   "source": [
+    "Piotr Zaborowski (also as pzaborowski); Alejandro Villar (also as avillar); Rob Atkinson (also as rob-metalinkage), Open Geospatial Consortium (ogcincubator), for the SeaDOTs project (marine Digital Twins: Germany, Norway, Sweden)"
+   ],
+   "last_use": "2026-11-05",
+   "repository": "ogcincubator/bblocks-seadots",
+   "commit": "ef867baf8a491f01872efdf5715c370b0d9335f0",
+   "terms": [
+    "sosa:ObservableProperty",
+    "sosa:Observation",
+    "sosa:Result",
+    "sosa:hasFeatureOfInterest",
+    "sosa:hasResult",
+    "sosa:hasSimpleResult",
+    "sosa:observedProperty",
+    "sosa:phenomenonTime",
+    "sosa:resultTime",
+    "sosa:usedProcedure",
+    "ssn:Property"
+   ],
+   "evidence": [
+    "https://github.com/ogcincubator/bblocks-seadots/blob/ef867baf8a491f01872efdf5715c370b0d9335f0/_sources/oim-variables/examples/indicators.ttl",
+    "https://github.com/ogcincubator/bblocks-seadots/blob/ef867baf8a491f01872efdf5715c370b0d9335f0/_sources/oim-variables/examples/dapsim-biomass-density-conceptual-model.ttl",
+    "https://github.com/ogcincubator/bblocks-seadots/blob/ef867baf8a491f01872efdf5715c370b0d9335f0/_sources/oim-variable-observation/examples/reef-aggregation-index-observation.json",
+    "https://github.com/ogcincubator/bblocks-seadots/blob/ef867baf8a491f01872efdf5715c370b0d9335f0/app/src/sparql/queries.ts"
+   ],
+   "status": "draft",
+   "edition": "2023",
+   "ontology": [
+    {
+     "text": "SeaDOTs interoperability specifications (OGC Blocks register)",
+     "href": "https://ogcincubator.github.io/bblocks-seadots/"
+    }
+   ]
+  },
+  {
+   "id": "iliad-apis-features",
+   "editors": true,
+   "description": "OGC Building Blocks defining profiles of OGC APIs and exchange formats for the ILIAD Digital Twin of the Ocean, based on the Ocean Information Model (OIM): observation features, jellyfish and macro-species observations, coverages, fisheries events... Observation payloads are given SOSA semantics through JSON-LD contexts, SHACL rules and RDF examples.",
+   "source": [
+    "Piotr Zaborowski (main author); Rob Atkinson; Alejandro Villar; Simon Cox, OGC (ogcincubator); ILIAD Digital Twin of the Ocean project (Horizon 2020)"
+   ],
+   "last_use": "2026-05-05",
+   "repository": "ogcincubator/iliad-apis-features",
+   "commit": "3ab786d818da7eefc1e32f43510f0c46d1569d78",
+   "terms": [
+    "sosa:FeatureOfInterest",
+    "sosa:ObservableProperty",
+    "sosa:Observation",
+    "sosa:ObservationCollection",
+    "sosa:Result",
+    "sosa:Sensor",
+    "sosa:hasFeatureOfInterest",
+    "sosa:hasMember",
+    "sosa:hasResult",
+    "sosa:hasSimpleResult",
+    "sosa:madeBySensor",
+    "sosa:observedProperty",
+    "sosa:phenomenonTime",
+    "sosa:resultTime",
+    "sosa:usedProcedure"
+   ],
+   "evidence": [
+    "https://github.com/ogcincubator/iliad-apis-features/blob/3ab786d818da7eefc1e32f43510f0c46d1569d78/_sources/oim-obs/rules.shacl",
+    "https://github.com/ogcincubator/iliad-apis-features/blob/3ab786d818da7eefc1e32f43510f0c46d1569d78/_sources/iliad-jellyfish-features/examples/example.ttl",
+    "https://github.com/ogcincubator/iliad-apis-features/blob/3ab786d818da7eefc1e32f43510f0c46d1569d78/_sources/macroobservation/sample_macrospecies_observations.ttl",
+    "https://github.com/ogcincubator/iliad-apis-features/blob/3ab786d818da7eefc1e32f43510f0c46d1569d78/patterns/jf-example-01.ttl"
+   ],
+   "status": "draft",
+   "edition": "2023",
+   "ontology": [
+    {
+     "text": "OGC API Profiles for ILIAD (Ocean Information Model building blocks)",
+     "href": "https://ogcincubator.github.io/iliad-apis-features/"
+    }
+   ]
+  },
+  {
+   "id": "aim-swg",
+   "editors": true,
+   "description": "The Agriculture Information Model, a suite of modular ontologies for semantic interoperability across smart-farming solutions, developed in the H2020 DEMETER project and now maintained by an OGC Standards Working Group, with SHACL shapes, JSON-LD contexts and examples. Its cross-domain layer reuses and aligns SOSA/SSN, GeoSPARQL, SAREF and other standards.",
+   "source": [
+    "Raul Palma (main author); Piotr Zaborowski; Rob Atkinson; Alejandro Villar, OGC Agriculture Information Model Standards Working Group; PSNC (Poznan Supercomputing and Networking Center); origin in the H2020 DEMETER project"
+   ],
+   "last_use": "2026-10-08",
+   "repository": "opengeospatial/aim-swg",
+   "commit": "35d62dc339503c6c8f9a9cec6129614bb69e3213",
+   "terms": [
+    "sosa:ActuatableProperty",
+    "sosa:Actuation",
+    "sosa:FeatureOfInterest",
+    "sosa:ObservableProperty",
+    "sosa:Observation",
+    "sosa:ObservationCollection",
+    "sosa:Platform",
+    "sosa:Procedure",
+    "sosa:Result",
+    "sosa:Sample",
+    "sosa:Sampling",
+    "sosa:Sensor",
+    "sosa:hasFeatureOfInterest",
+    "sosa:hasMember",
+    "sosa:hasResult",
+    "sosa:hasSimpleResult",
+    "sosa:hasUltimateFeatureOfInterest",
+    "sosa:hosts",
+    "sosa:isFeatureOfInterestOf",
+    "sosa:isHostedBy",
+    "sosa:isObservedBy",
+    "sosa:isSampleOf",
+    "sosa:madeBySensor",
+    "sosa:madeObservation",
+    "sosa:observedProperty",
+    "sosa:observes",
+    "sosa:phenomenonTime",
+    "sosa:resultTime",
+    "sosa:usedProcedure",
+    "ssn:Deployment",
+    "ssn:Property",
+    "ssn:System",
+    "ssn:deployedOnPlatform",
+    "ssn:deployedSystem",
+    "ssn:hasDeployment",
+    "ssn:hasInput",
+    "ssn:hasOutput",
+    "ssn:hasProperty",
+    "ssn:hasSubSystem",
+    "ssn:implementedBy",
+    "ssn:implements",
+    "ssn:inDeployment",
+    "ssn:isPropertyOf"
+   ],
+   "evidence": [
+    "https://github.com/opengeospatial/aim-swg/blob/35d62dc339503c6c8f9a9cec6129614bb69e3213/cross-domain.ttl",
+    "https://github.com/opengeospatial/aim-swg/blob/35d62dc339503c6c8f9a9cec6129614bb69e3213/agriSystem.ttl",
+    "https://github.com/opengeospatial/aim-swg/blob/35d62dc339503c6c8f9a9cec6129614bb69e3213/agriProperty.ttl",
+    "https://github.com/opengeospatial/aim-swg/blob/35d62dc339503c6c8f9a9cec6129614bb69e3213/alignments/aim-ngsi-ld.ttl",
+    "https://github.com/opengeospatial/aim-swg/blob/35d62dc339503c6c8f9a9cec6129614bb69e3213/alignments/aim-adapt.ttl",
+    "https://github.com/opengeospatial/aim-swg/blob/35d62dc339503c6c8f9a9cec6129614bb69e3213/SHACL/demeterAgriProfile-SHACL.ttl",
+    "https://github.com/opengeospatial/aim-swg/blob/35d62dc339503c6c8f9a9cec6129614bb69e3213/examples/example-timeseries-healthPrediction-final_v3.ttl"
+   ],
+   "status": "draft",
+   "edition": "2023",
+   "ontology": [
+    {
+     "text": "Agriculture Information Model (AIM)",
+     "href": "https://github.com/opengeospatial/aim-swg"
     }
    ]
   },
@@ -919,6 +2618,664 @@
      "href": "https://github.com/rapw3k/DEMETER"
     }
    ]
+  },
+  {
+   "id": "contaminoso",
+   "editors": true,
+   "description": "An ontology for observations of contaminants (such as PFAS) in the environment, mainly sampled observations of water and soil but also facility release reports, developed for the SAWGraph knowledge graph. Its core is aligned with SOSA: contaminant observations, samples, procedures and properties specialise the SOSA classes and properties.",
+   "source": [
+    "Katrina Schweikert (kschweikert), Torsten Hahmann (thahmann), SAWGraph (Safe Agricultural Products and Water Graph) project; University of Maine (from the agent's memory, to confirm)"
+   ],
+   "last_use": "2026-04-20",
+   "repository": "SAWGraph/contaminoso",
+   "commit": "662e3609a264d95b481ac2dffdb0b982026427cd",
+   "terms": [
+    "sosa:FeatureOfInterest",
+    "sosa:Observation",
+    "sosa:Procedure",
+    "sosa:Property",
+    "sosa:Result",
+    "sosa:Sample",
+    "sosa:hasResult",
+    "sosa:isSampleOf",
+    "sosa:observedProperty",
+    "sosa:phenomenonTime",
+    "sosa:resultTime",
+    "sosa:usedProcedure"
+   ],
+   "evidence": [
+    "https://github.com/SAWGraph/contaminoso/blob/662e3609a264d95b481ac2dffdb0b982026427cd/docs/ontology.ttl",
+    "https://github.com/SAWGraph/contaminoso/blob/662e3609a264d95b481ac2dffdb0b982026427cd/v1/contaminoso_full.ttl",
+    "https://github.com/SAWGraph/contaminoso/blob/662e3609a264d95b481ac2dffdb0b982026427cd/implementation/example_data/egad_example.ttl"
+   ],
+   "status": "draft",
+   "edition": "2023",
+   "ontology": [
+    {
+     "text": "ContaminOSO (Contaminant Observations and Samples Ontology)",
+     "href": "https://github.com/SAWGraph/contaminoso"
+    }
+   ]
+  },
+  {
+   "id": "ontology_tern",
+   "editors": false,
+   "description": "The TERN Ontology, an OWL ontology with SHACL profiles for ecological site-based survey and opportunistic observation data, used as the common information model of TERN and of the Australian Biodiversity Data Repository. It is described as 'a profile of SSN/SOSA, PROV and schema.org'.",
+   "source": [
+    "Edmond Chuc (main author); Junrong Yu; Nicholas Car; Anusuriya Devaraju; Simon Cox, TERN (Terrestrial Ecosystem Research Network, Australia)"
+   ],
+   "last_use": "2026-10-21",
+   "repository": "ternaustralia/ontology_tern",
+   "commit": "85164758ac368b5f433dcddaa3a9c360e0bc6a36",
+   "terms": [
+    "sosa:Actuation",
+    "sosa:FeatureOfInterest",
+    "sosa:ObservableProperty",
+    "sosa:Observation",
+    "sosa:ObservationCollection",
+    "sosa:Platform",
+    "sosa:Procedure",
+    "sosa:Result",
+    "sosa:Sample",
+    "sosa:Sampler",
+    "sosa:Sampling",
+    "sosa:Sensor",
+    "sosa:hasFeatureOfInterest",
+    "sosa:hasMember",
+    "sosa:hasResult",
+    "sosa:hasSample",
+    "sosa:hasSimpleResult",
+    "sosa:hasUltimateFeatureOfInterest",
+    "sosa:isFeatureOfInterestOf",
+    "sosa:isHostedBy",
+    "sosa:isObservedBy",
+    "sosa:isResultOf",
+    "sosa:isSampleOf",
+    "sosa:madeBySampler",
+    "sosa:madeBySensor",
+    "sosa:madeObservation",
+    "sosa:madeSampling",
+    "sosa:observedProperty",
+    "sosa:observes",
+    "sosa:phenomenonTime",
+    "sosa:usedProcedure",
+    "ssn-system:MeasurementRange",
+    "ssn-system:OperatingProperty",
+    "ssn-system:SystemCapability",
+    "ssn-system:SystemProperty",
+    "ssn-system:hasOperatingProperty",
+    "ssn-system:hasSystemCapability",
+    "ssn-system:hasSystemProperty",
+    "ssn:Deployment",
+    "ssn:Input",
+    "ssn:Property",
+    "ssn:System",
+    "ssn:deployedOnPlatform",
+    "ssn:deployedSystem",
+    "ssn:hasDeployment",
+    "ssn:hasInput",
+    "ssn:hasProperty",
+    "ssn:hasSubSystem",
+    "ssn:implements"
+   ],
+   "evidence": [
+    "https://github.com/ternaustralia/ontology_tern/blob/85164758ac368b5f433dcddaa3a9c360e0bc6a36/docs/tern.ttl",
+    "https://github.com/ternaustralia/ontology_tern/blob/85164758ac368b5f433dcddaa3a9c360e0bc6a36/docs/tern.shapes.ttl",
+    "https://github.com/ternaustralia/ontology_tern/blob/85164758ac368b5f433dcddaa3a9c360e0bc6a36/tests/shapes/data/valid/sosa-hasResult-sampling.ttl"
+   ],
+   "status": "draft",
+   "edition": "2023",
+   "ontology": [
+    {
+     "text": "TERN Ontology",
+     "href": "https://ternaustralia.github.io/ontology_tern/"
+    }
+   ]
+  },
+  {
+   "id": "ontology_tern-ssn",
+   "editors": false,
+   "description": "A 2020 extension of SSN by TERN for describing the sensors, platforms and deployments of its ecosystem observing infrastructure. SOSA and SSN are imported and their axioms merged into the file, with added sensor types (lidar, barometer, dendrometer, sap-flow sensor…), platform types (aircraft, Earth observation satellite, land-based platform) and deployment information.",
+   "source": [
+    "Edmond Chuc (all 25 commits; dct:creator of the ontology), TERN (Terrestrial Ecosystem Research Network), University of Queensland"
+   ],
+   "last_use": "2020-05-15",
+   "repository": "ternaustralia/ontology_tern-ssn",
+   "commit": "888408650a5183938eb07269c7eaae13508f8c70",
+   "terms": [
+    "sosa:Platform",
+    "sosa:Sample",
+    "sosa:Sensor",
+    "sosa:hasSample",
+    "sosa:isSampleOf",
+    "ssn:Deployment",
+    "ssn:Property",
+    "ssn:System"
+   ],
+   "evidence": [
+    "https://github.com/ternaustralia/ontology_tern-ssn/blob/888408650a5183938eb07269c7eaae13508f8c70/docs/tern-ssn.ttl"
+   ],
+   "status": "draft",
+   "edition": "2023",
+   "ontology": [
+    {
+     "text": "TERN SSN Ontology Extension (tern-ssn)",
+     "href": "https://ternaustralia.github.io/ontology_tern-ssn/"
+    }
+   ]
+  },
+  {
+   "id": "dr",
+   "editors": false,
+   "description": "The Digital Reference, an ontology for semiconductor manufacturing and development, products and systems containing semiconductors, and their supply chains. It lists SOSA, SSN, the SSN system capabilities and the SSN extensions as dependencies, but its own classes reuse SSN only marginally.",
+   "source": [
+    "Marta Bonik, Natanael Arndt, Eleni Tsaousi, Infineon Technologies AG (commit-author suffix 'IFAG'); GitHub organisation tibonto (probably TIB – Leibniz Information Centre for Science and Technology, not verified); ECSEL projects (namespace w3id.org/ecsel-dr)"
+   ],
+   "last_use": "2024-01-24",
+   "repository": "tibonto/dr",
+   "commit": "87324b570f0bbd4e92182302833cf8fb36b7b160",
+   "terms": [
+    "sosa:Actuation",
+    "sosa:Observation",
+    "sosa:Sampling",
+    "sosa:hosts",
+    "sosa:madeByActuator",
+    "sosa:madeBySampler",
+    "sosa:madeBySensor",
+    "sosa:usedProcedure",
+    "ssn:Stimulus",
+    "ssn:deployedSystem",
+    "ssn:implements",
+    "ssn:inDeployment"
+   ],
+   "evidence": [
+    "https://github.com/tibonto/dr/blob/87324b570f0bbd4e92182302833cf8fb36b7b160/DigitalReference.ttl"
+   ],
+   "status": "draft",
+   "edition": "2023",
+   "ontology": [
+    {
+     "text": "Digital Reference Ontology",
+     "href": "https://github.com/tibonto/dr"
+    }
+   ]
+  },
+  {
+   "id": "mrc-ro-profile",
+   "editors": false,
+   "description": "A draft RO-Crate profile (version 0.1) for packaging and publishing the datasets produced by the Marine Robotics Center of VLIZ. A conforming crate contains at least one sosa:ObservationCollection and is generated by a sosa:Deployment of a sensor on a platform; the profile is a combination of RO-Crate, PROV-O and the current SOSA draft.",
+   "source": [
+    "Gertjan Bisschop (all 15 commits), Flanders Marine Institute (VLIZ), Marine Robotics Center; Open Science team (vliz-be-opsci)"
+   ],
+   "last_use": "2026-12-09",
+   "repository": "vliz-be-opsci/mrc-ro-profile",
+   "commit": "eac6d564a2a0bde6cabf77275e30b76fa9f90fed",
+   "terms": [
+    "sosa:Deployment",
+    "sosa:Execution",
+    "sosa:ExecutionCollection",
+    "sosa:ObservationCollection",
+    "sosa:Platform",
+    "sosa:Procedure",
+    "sosa:Property",
+    "sosa:Sensor",
+    "sosa:System",
+    "sosa:deployedOnPlatform",
+    "sosa:deployedSystem",
+    "sosa:endTime",
+    "sosa:hasOutput",
+    "sosa:implements",
+    "sosa:madeBySystem",
+    "sosa:observes",
+    "sosa:startTime",
+    "sosa:usedProcedure"
+   ],
+   "evidence": [
+    "https://github.com/vliz-be-opsci/mrc-ro-profile/blob/eac6d564a2a0bde6cabf77275e30b76fa9f90fed/profiles/mrc-ro-profile/0.1/crate.shacl.ttl",
+    "https://github.com/vliz-be-opsci/mrc-ro-profile/blob/eac6d564a2a0bde6cabf77275e30b76fa9f90fed/example/closure.ttl"
+   ],
+   "status": "draft",
+   "edition": "2023",
+   "ontology": [
+    {
+     "text": "VLIZ MRC RO-Crate Profile",
+     "href": "https://w3id.org/vliz-be-opsci/crate-profiles/mrc-ro-profile/0.1"
+    }
+   ]
+  },
+  {
+   "id": "CASO",
+   "editors": false,
+   "description": "CASO (Context Aware System Observation) is an ontology for context-aware systems and observation services, describing the processing of the context; published by the Irstea TSCF unit (dc:publisher), version 1.2.0, CC BY 4.0, documented at https://w3id.org/def/caso and in Irstea/caso on GitHub.",
+   "source": [
+    "Catherine Roussey, María Poveda-Villalón, Quang-Duy Nguyen, Irstea (now INRAE), research unit TSCF (Technologies et systèmes d'information pour les agrosystèmes)"
+   ],
+   "terms": [
+    "sosa:Actuation",
+    "sosa:Observation",
+    "sosa:hasResult",
+    "ssn:Property",
+    "ssn:System"
+   ],
+   "evidence": [
+    "https://github.com/Irstea/caso",
+    "https://github.com/Irstea/caso"
+   ],
+   "status": "draft",
+   "edition": "2023",
+   "ontology": [
+    {
+     "text": "CASO: Context Aware System Observation Ontology",
+     "href": "http://www.w3id.org/def/caso#"
+    }
+   ]
+  },
+  {
+   "id": "SAREF4AGRI",
+   "editors": true,
+   "description": "SAREF4AGRI is the extension of the SAREF ontology for the agriculture and food domain (farms, crops, livestock, irrigation, weather stations), specified by ETSI in TS 103 410-6; version v2.1.1 (issued 2025-04-24), imports SAREF core v4.1.1.",
+   "source": [
+    "Maria Poveda-Villalon, Raúl Garcia-Castro, Laura Daniele, Mike de Roode, Jack Verhoosel, Cornelis Bouter, Maxime Lefrançois, ETSI (SmartM2M, STF 534), published as ETSI TS 103 410-6; creators from Universidad Politécnica de Madrid, TNO and Mines Saint-Étienne"
+   ],
+   "terms": [
+    "sosa:Platform",
+    "ssn:Deployment",
+    "ssn:System",
+    "ssn:deployedOnPlatform",
+    "ssn:deployedSystem"
+   ],
+   "evidence": [],
+   "status": "draft",
+   "edition": "2023",
+   "ontology": [
+    {
+     "text": "SAREF4AGRI: an extension of SAREF for the agriculture and food domain",
+     "href": "https://saref.etsi.org/saref4agri/"
+    }
+   ]
+  },
+  {
+   "id": "PO2",
+   "editors": false,
+   "description": "A core ontology for modelling transformation processes and their observations in food science, from the interdisciplinary project Delicious (food composition, structure, sensorial perception, nutrition); AgroPortal submission 4 (v2, 2019-06-01, CC BY 4.0). TransformON and PO² Biorefinery are specialisations of it.",
+   "source": [
+    "Joe Raad, Juliette Dibie, Liliana Ibanescu, Stéphane Dervaux, INRAE (National Research Institute for Agriculture, Food and the Environment)"
+   ],
+   "terms": [
+    "sosa:Actuation",
+    "sosa:Actuator",
+    "sosa:FeatureOfInterest",
+    "sosa:Observation",
+    "sosa:ObservationCollection",
+    "sosa:Procedure",
+    "sosa:Result",
+    "sosa:Sampling",
+    "sosa:System",
+    "sosa:hasResult",
+    "sosa:isResultOf",
+    "ssn:Property",
+    "ssn:hasProperty"
+   ],
+   "evidence": [
+    "https://sparql.agroportal.eu/sparql, graph http://data.bioontology.org/ontologies/PO2/submissions/4 (query by hand, 2026-12-09)",
+    "https://sparql.agroportal.eu/sparql, graph http://data.bioontology.org/ontologies/PO2-BIOREFINERY/submissions/2 (query by hand, 2026-12-09) (PO² core 2.2.1)",
+    "https://sparql.agroportal.eu/sparql, graph http://data.bioontology.org/ontologies/TRANSFORMON/submissions/27 (query by hand, 2026-12-09) (PO² core 2.5.3)",
+    "https://sparql.agroportal.eu/sparql, graph http://data.bioontology.org/ontologies/PO2-BIOREFINERY/submissions/2 (query by hand, 2026-12-09): triples with a SOSA/SSN term as predicate or object and a subject outside SOSA/SSN, with the owner of blank nodes",
+    "https://sparql.agroportal.eu/sparql, graph http://data.bioontology.org/ontologies/TRANSFORMON/submissions/27 (query by hand, 2026-12-09); labels of the eleven classes by a second query"
+   ],
+   "status": "draft",
+   "edition": "2023",
+   "ontology": [
+    {
+     "text": "PO² ontologies: Process and Observation Ontology, Biorefinery, TransformON",
+     "href": "https://agroportal.lirmm.fr/ontologies/PO2"
+    }
+   ]
+  },
+  {
+   "id": "MQTT4SSNOntology",
+   "editors": false,
+   "description": "An ontology of the MQTT message protocol (brokers, clients, control packets, topics, payload formats and encodings) that extends SOSA/SSN so that MQTT messages can be linked to the observations and actuations they carry. Published by Niklas Dörner and Maria Maleshkova (WOP 2025 at ISWC 2025, CEUR Vol-4093), with Zenodo releases 1.0 (camera-ready, CEUR) to 2.0.",
+   "source": [
+    "Niklas Dörner, Maria Maleshkova, Helmut-Schmidt-Universität / Universität der Bundeswehr Hamburg (the CEUR paper is deposited in its repository openHSU, handle 10.24405/22121; to confirm); funded by dtec.bw (foaf:fundedBy of the ontology)"
+   ],
+   "terms": [
+    "sosa:Actuation",
+    "sosa:ActuationCollection",
+    "sosa:Actuator",
+    "sosa:FeatureOfInterest",
+    "sosa:Observation",
+    "sosa:ObservationCollection",
+    "sosa:Platform",
+    "sosa:Property",
+    "sosa:Sensor",
+    "sosa:System",
+    "ssn:System"
+   ],
+   "evidence": [
+    "https://github.com/doernern/MQTT4SSNOntology/blob/e5342943ea37eb1b24817546350b5cd1e4226d92/MQTT4SSN.ttl",
+    "https://github.com/doernern/MQTT4SSNOntology/blob/e8a38f4040e9c8166a776c781669061275e97efa/MQTT4SSN.ttl",
+    "https://zenodo.org/records/17522995 (doernern/MQTT4SSNOntology-v1.0.zip: MQTT4SSN.ttl, .rdf, .owl)"
+   ],
+   "status": "draft",
+   "edition": "2023",
+   "ontology": [
+    {
+     "text": "MQTT4SSN Ontology",
+     "href": "https://www.w3id.org/MQTT4SSN-Ontology"
+    }
+   ]
+  },
+  {
+   "id": "ShipSensoryOntology",
+   "editors": false,
+   "description": "A domain extension of SOSA/SSN for maritime sensor systems (onboard sensors, engine components, system properties, observations, anomaly detection and condition monitoring), published with R2RML mappings for Ontop, sample individuals from real ship data and the MontoFlow instantiation scripts. Released on Zenodo (v1.0.0, CC BY 4.0) by Pavle Ivanovic, Simon Burbach and Maria Maleshkova.",
+   "source": [
+    "Pavle Ivanovic, Simon Burbach, Maria Maleshkova, Helmut-Schmidt-Universität / Universität der Bundeswehr Hamburg (hsu-hh.de addresses of the three dct:creator in SHIP.ttl)"
+   ],
+   "terms": [
+    "sosa:FeatureOfInterest",
+    "sosa:ObservableProperty",
+    "sosa:Observation",
+    "sosa:Platform",
+    "sosa:Sensor",
+    "sosa:Stimulus",
+    "sosa:hasFeatureOfInterest",
+    "sosa:hasSimpleResult",
+    "sosa:hosts",
+    "sosa:isFeatureOfInterestOf",
+    "sosa:isHostedBy",
+    "sosa:isObservedBy",
+    "sosa:madeBySensor",
+    "sosa:madeObservation",
+    "sosa:observedProperty",
+    "sosa:observes",
+    "sosa:resultTime",
+    "ssn-system:Frequency",
+    "ssn-system:MeasurementRange",
+    "ssn-system:SystemCapability",
+    "ssn:Property",
+    "ssn:System",
+    "ssn:detects",
+    "ssn:hasSubSystem",
+    "ssn:isProxyFor"
+   ],
+   "evidence": [
+    "https://github.com/BurbachS/ShipSensoryOntology/blob/cf22147be901aee76d4baa0bb7c87e2399df4612/SHIP.ttl",
+    "https://github.com/BurbachS/ShipSensoryOntology/blob/cf22147be901aee76d4baa0bb7c87e2399df4612/mapping.ttl",
+    "https://github.com/BurbachS/ShipSensoryOntology/blob/cf22147be901aee76d4baa0bb7c87e2399df4612/SHIP_individuals.ttl",
+    "https://zenodo.org/records/15390283 (BurbachS/ShipSensoryOntology-v1.0.0.zip)"
+   ],
+   "status": "draft",
+   "edition": "2023",
+   "ontology": [
+    {
+     "text": "SHIP – Ship Ontology for Sensory Systems",
+     "href": "https://burbachs.github.io/ShipSensoryOntology/documentation/index-en.html"
+    }
+   ]
+  },
+  {
+   "id": "POSO",
+   "editors": false,
+   "description": "A generic ontology for positioning systems, positioning techniques and algorithms (indoor and outdoor, position, orientation, velocity, accuracy, landmarks and fingerprints), with a module of common positioning systems (GPS, Galileo, QZSS, NavIC…). Published by Maxim Van de Wynckel and Beat Signer under http://purl.org/poso/ (MIT licence), versions 1.0 (2022) and 1.1 (2024).",
+   "source": [
+    "Maxim Van de Wynckel (creator), Beat Signer (contributor), OpenHPS (GitHub organisation of the open-source hybrid positioning system); Vrije Universiteit Brussel, Web & Information Systems Engineering Lab (from the agent's memory of the authors' publications, to confirm)"
+   ],
+   "terms": [
+    "sosa:FeatureOfInterest",
+    "sosa:ObservableProperty",
+    "sosa:Observation",
+    "sosa:Platform",
+    "sosa:Procedure",
+    "sosa:Result",
+    "ssn-system:Accuracy",
+    "ssn-system:SystemProperty",
+    "ssn:Deployment",
+    "ssn:Input",
+    "ssn:Output",
+    "ssn:Stimulus",
+    "ssn:System",
+    "ssn:forProperty",
+    "ssn:hasDeployment",
+    "ssn:hasProperty",
+    "ssn:implements",
+    "ssn:isPropertyOf"
+   ],
+   "evidence": [
+    "https://github.com/OpenHPS/POSO/blob/baab1658808dc46d245ab0044907b6bd30a1efa1/1.1/poso.ttl",
+    "https://github.com/OpenHPS/POSO/blob/baab1658808dc46d245ab0044907b6bd30a1efa1/1.1/common/poso-common.ttl"
+   ],
+   "status": "draft",
+   "edition": "2023",
+   "ontology": [
+    {
+     "text": "POSO: Positioning System Ontology",
+     "href": "http://purl.org/poso/"
+    }
+   ]
+  },
+  {
+   "id": "Open-Fridge-vocabulary",
+   "editors": false,
+   "description": "A small vocabulary of the Open Fridge project for the energy measurements of refrigerators with Plugwise smart plugs (V 0.6.0, release 2012-12-30), built on the SSN-XG ontology and the OPDM refrigerator ontology. The original host (AppFog) is gone; LOV keeps a copy (prefix of).",
+   "source": [
+    "Christian Mayr, Open Fridge project"
+   ],
+   "terms": [
+    "ssnx:FeatureOfInterest",
+    "ssnx:MeasurementProperty",
+    "ssnx:Observation",
+    "ssnx:SensingDevice",
+    "ssnx:SensorOutput",
+    "ssnx:endTime",
+    "ssnx:featureOfInterest",
+    "ssnx:observationResult",
+    "ssnx:observedBy",
+    "ssnx:observedProperty",
+    "ssnx:ofFeature",
+    "ssnx:startTime"
+   ],
+   "evidence": [],
+   "status": "draft",
+   "edition": "2017",
+   "ontology": [
+    {
+     "text": "Open Fridge vocabulary",
+     "href": "http://owlrep.eu01.aws.af.cm/fridge"
+    }
+   ]
+  },
+  {
+   "id": "common-greenhouse-ontology",
+   "editors": false,
+   "description": "An ontology of (mainly Dutch) greenhouses: their structure, climate and growing systems, crops, sensors, measurements and recipes for fertilisation and fertigation, by TNO with WUR (version 1.3, 2021), published on GitLab and AgroPortal.",
+   "source": [
+    "Roos Bakker, Barry Nouwt, Romy van Drie, TNO (Netherlands Organisation for Applied Scientific Research); contributors from Wageningen University & Research; GitLab group DDINGS"
+   ],
+   "terms": [
+    "sosa:FeatureOfInterest",
+    "sosa:ObservableProperty",
+    "sosa:Observation",
+    "sosa:Procedure",
+    "sosa:Result",
+    "sosa:Sensor",
+    "sosa:hasFeatureOfInterest",
+    "sosa:hasResult",
+    "sosa:hasSimpleResult",
+    "sosa:observedProperty",
+    "ssn:Property",
+    "ssn:System"
+   ],
+   "evidence": [],
+   "status": "draft",
+   "edition": "2023",
+   "ontology": [
+    {
+     "text": "Common Greenhouse Ontology (CGO)",
+     "href": "https://gitlab.com/ddings/common-greenhouse-ontology"
+    }
+   ]
+  },
+  {
+   "id": "CALLISTO-Ontology",
+   "editors": false,
+   "description": "The ontology of the EU project CALLISTO (Copernicus data and DIAS services with AI) for Earth observation and four pilot use cases: Common Agricultural Policy monitoring, water quality, air quality and journalism, land border surveillance; it reuses the CANDELA ontologies for geospatial data and satellite imagery. Zenodo record (v5.2, 2023-08-21), found through data.europa.eu; ontology IRI https://purl.archive.org/callisto/.",
+   "source": [
+    "Mirette Elias, Maryam Baghishani, Fraunhofer IAIS; CALLISTO project (EU Horizon 2020)"
+   ],
+   "terms": [
+    "sosa:FeatureOfInterest",
+    "sosa:ObservableProperty",
+    "sosa:Observation",
+    "sosa:Platform",
+    "sosa:Result",
+    "sosa:Sample",
+    "sosa:Sensor"
+   ],
+   "evidence": [
+    "https://zenodo.org/api/records/8268090 (metadata, read by hand 2026-12-09)"
+   ],
+   "status": "draft",
+   "edition": "2023",
+   "ontology": [
+    {
+     "text": "CALLISTO Ontology",
+     "href": "https://doi.org/10.5281/zenodo.8268090"
+    }
+   ]
+  },
+  {
+   "id": "mqto",
+   "editors": false,
+   "description": "A connector ontology for manufacturing quality inspection, failure diagnosis and countermeasure recommendation (Ishikawa root-cause analysis over Machine, Manpower, Material, Measurement and Method), built on the LIS specified/actual pattern with SOSA/SSN observation semantics; v1.0.0 (2026-05-07, Apache 2.0) on Zenodo, DOI 10.5281/zenodo.19571023.",
+   "source": [
+    "Stefan Bischof (creator); Florian Rötzer, Erwin Filtz, Simon Steyskal, Stephan Strommer, Josiane Xavier Parreira (contributors), Siemens (Austria); AIT Austrian Institute of Technology; DG Assist project (FFG)"
+   ],
+   "terms": [
+    "sosa:Actuation",
+    "sosa:FeatureOfInterest",
+    "sosa:ObservableProperty",
+    "sosa:Observation",
+    "sosa:Procedure",
+    "sosa:Result",
+    "ssn:Property"
+   ],
+   "evidence": [
+    "https://zenodo.org/api/records/19571023 (metadata, read by hand 2026-12-09)"
+   ],
+   "status": "draft",
+   "edition": "2023",
+   "ontology": [
+    {
+     "text": "Manufacturing Quality Troubleshooting Ontology (MQTO)",
+     "href": "https://w3id.org/mqto"
+    }
+   ]
+  },
+  {
+   "id": "IoT-Taxonomy-lite",
+   "editors": false,
+   "description": "A taxonomy of IoT sensors, actuators, observable properties, features of interest and quality of observation, adapted and refactored from the M3-lite taxonomy; issued 2019-09-07, CC BY 4.0.",
+   "source": [
+    "Tarek Elsaleh, Rachit Agarwal, Elias Tragos, University of Surrey (UNIS); Inria Paris; University College Dublin"
+   ],
+   "terms": [
+    "sosa:Actuator",
+    "sosa:FeatureOfInterest",
+    "sosa:ObservableProperty",
+    "sosa:Platform",
+    "sosa:Sensor",
+    "ssn:System"
+   ],
+   "evidence": [],
+   "status": "draft",
+   "edition": "2023",
+   "ontology": [
+    {
+     "text": "IoT-Taxonomy-lite (The IoTTaxonomy-lite Taxonomy)",
+     "href": "http://purl.org/iot/vocab/iot-taxonomy-lite#"
+    }
+   ]
+  },
+  {
+   "id": "hto",
+   "editors": false,
+   "description": "An OWL ontology for Project Haystack, a tagging vocabulary for building automation systems; v0.2.0 (2016-10-20), Academic Free License 3.0; it owl:imports the SSN-XG ontology.",
+   "source": [
+    "Victor Charpenay, Siemens (address of the creator in dc:creator, 2016)"
+   ],
+   "terms": [
+    "ssnx:FeatureOfInterest",
+    "ssnx:Platform",
+    "ssnx:SensingDevice",
+    "ssnx:isPropertyOf",
+    "ssnx:observes",
+    "ssnx:onPlatform"
+   ],
+   "evidence": [],
+   "status": "draft",
+   "edition": "2017",
+   "ontology": [
+    {
+     "text": "Haystack Tagging Ontology (HTO)",
+     "href": "http://vcharpenay.github.io/hto/"
+    }
+   ]
+  },
+  {
+   "id": "ploutos-common-semantic-model",
+   "editors": false,
+   "description": "The Ploutos Common Semantic Model is a small shared ontology for the pilots of the H2020 Ploutos project on the agrifood supply chain from farmer to consumer; it imports SOSA, SSN, SAREF4AGRI, ENVO, FOODON, OM and OWL-Time and adds terms in its own namespace and in a namespace https://saref.etsi.org/saref4agri-new/ (prefix s4agri-new), outside the published SAREF4AGRI.",
+   "source": [
+    "Christopher Brewster, Jack Verhoosel, TNO (namespace www.tno.nl/agrifood/ontology/ploutos/common); H2020 Ploutos project, funded by the European Commission"
+   ],
+   "terms": [
+    "sosa:ObservableProperty",
+    "sosa:Observation",
+    "sosa:Procedure",
+    "ssn:System",
+    "ssn:hasInput",
+    "ssn:hasOutput"
+   ],
+   "evidence": [
+    "https://gitlab.com/Ploutos-project/ploutos-common-semantic-model/-/blob/89aaed7df0cc6fb87b891e421951e6a7b9ad3a26/ploutos.ttl"
+   ],
+   "status": "draft",
+   "edition": "2023",
+   "ontology": [
+    {
+     "text": "PCSM: Ploutos Common Semantic Model",
+     "href": "https://agroportal.lirmm.fr/ontologies/PCSM"
+    }
+   ]
+  },
+  {
+   "id": "coffeeWKG",
+   "editors": false,
+   "description": "CoffeeWKG is an RDF knowledge graph of the weather in the coffee-growing regions of Colombia (2006-2020), built from the meteorological yearbooks of the FNC (Colombian coffee growers' federation, Cenicafé); the AgroPortal submission holds the WeKG-MF meteorological ontology it relies on (http://ns.inria.fr/meteo/ontology/) with its vocabularies of weather properties and meteorological features.",
+   "source": [
+    "Franck Michel, Nadia Yacoubi (creators); Catherine Faron Zucker (contributor); Cristhian Figueroa (contact), Inria (WeKG-MF ontology, namespace ns.inria.fr/meteo); CoffeeWKG knowledge graph by Cristhian Figueroa"
+   ],
+   "terms": [
+    "sosa:FeatureOfInterest",
+    "sosa:ObservableProperty",
+    "sosa:Observation",
+    "sosa:Platform",
+    "ssn:hasProperty",
+    "ssn:isPropertyOf"
+   ],
+   "evidence": [
+    "https://github.com/cfigmart/coffeeWKG/blob/main/meteo/CoffeeWKG/result_fnc_stations.ttl (AgroPortal 'repository', not read)"
+   ],
+   "status": "draft",
+   "edition": "2023",
+   "ontology": [
+    {
+     "text": "CoffeeWKG (WeKG-MF weather ontology and vocabularies, AgroPortal COFFEEWKG)",
+     "href": "https://agroportal.lirmm.fr/ontologies/COFFEEWKG"
+    }
+   ]
   }
  ],
  "datasets": [
@@ -949,6 +3306,33 @@
     {
      "text": "Earth System Dataset Discovery (ESDD)",
      "href": "https://github.com/ElVinto/EarthSystemDatasetDiscovery"
+    }
+   ]
+  },
+  {
+   "id": "vocabularies",
+   "editors": false,
+   "description": "The SKOS vocabularies published by the Geological Survey of Queensland for economic resources, geoscience and data management. One of them, the Sample Relationship vocabulary, is a list of relations between samples, two of which are SOSA terms used directly as concepts.",
+   "source": [
+    "KellyVance (account, main committer); Edmond Chuc; Nicholas Car; David Crosswell; johnmckellar (account); Dan Brough, Geological Survey of Queensland (GSQ), Queensland Government"
+   ],
+   "last_use": "2023-07-21",
+   "repository": "geological-survey-of-queensland/vocabularies",
+   "commit": "35151e6cdde01880f2e5255eff5e549eae81922e",
+   "terms": [
+    "sosa:Sample",
+    "sosa:hasOriginalSample",
+    "sosa:isSampleOf"
+   ],
+   "evidence": [
+    "https://github.com/geological-survey-of-queensland/vocabularies/blob/35151e6cdde01880f2e5255eff5e549eae81922e/vocabularies-gsq/sample-relationship.ttl"
+   ],
+   "status": "draft",
+   "edition": "2023",
+   "dataset": [
+    {
+     "text": "GSQ Vocabularies (Sample Relationship vocabulary)",
+     "href": "https://github.com/geological-survey-of-queensland/vocabularies"
     }
    ]
   },
@@ -1008,6 +3392,576 @@
     {
      "text": "RIE-IEPR code lists (Flemish Department of Environment)",
      "href": "https://github.com/milieuinfo/codelijst-rie-iepr"
+    }
+   ]
+  },
+  {
+   "id": "ELFIE",
+   "editors": true,
+   "description": "The record of the first OGC Environmental Linked Features Interoperability Experiment (2017–2018), which tested OGC and W3C standards for publishing linked environmental features (hydrology, groundwater, soil) and the observations and samples about them as JSON-LD. The site holds the JSON-LD contexts, the demonstration data of the participants and the R tools that produced part of it.",
+   "source": [
+    "David Blodgett (main committer); Abdelfettah Feliachi (afeliachi, \"Feliachi Abdel\"); Alistair Ritchie; sgrellet (probably Sylvain Grellet, to confirm); ByronCinNZ (account); Kathi Schleidt; Tony Boston, Open Geospatial Consortium (Interoperability Experiment; participants from USGS, BRGM, Landcare Research NZ, Bureau of Meteorology and others)"
+   ],
+   "last_use": "2021-05-27",
+   "repository": "opengeospatial/ELFIE",
+   "commit": "e7107e9ef70d0ea294e97122871c57f7fb15b6a3",
+   "terms": [
+    "sosa:Observation",
+    "sosa:ObservationCollection",
+    "sosa:Platform",
+    "sosa:Sample",
+    "sosa:SampleRelationship",
+    "sosa:hasFeatureOfInterest",
+    "sosa:hasMember",
+    "sosa:hasResult",
+    "sosa:isFeatureOfInterestOf",
+    "sosa:isSampleOf",
+    "sosa:madeBySensor",
+    "sosa:observedProperty",
+    "sosa:phenomenonTime",
+    "sosa:resultTime",
+    "sosa:usedProcedure"
+   ],
+   "evidence": [
+    "https://github.com/opengeospatial/ELFIE/blob/e7107e9ef70d0ea294e97122871c57f7fb15b6a3/docs/usgs/et/uswb/010300032404.json",
+    "https://github.com/opengeospatial/ELFIE/blob/e7107e9ef70d0ea294e97122871c57f7fb15b6a3/data/uswb/writetabular.R",
+    "https://github.com/opengeospatial/ELFIE/blob/e7107e9ef70d0ea294e97122871c57f7fb15b6a3/Tools/R/json_ld_functions.R",
+    "https://github.com/opengeospatial/ELFIE/blob/e7107e9ef70d0ea294e97122871c57f7fb15b6a3/docs/selfie_examples/CeRDI_ObservationCollection_101094.jsonld",
+    "https://github.com/opengeospatial/ELFIE/blob/e7107e9ef70d0ea294e97122871c57f7fb15b6a3/docs/json-ld/deprecated/examples/xample-elf-sosa-sample-preview.json"
+   ],
+   "status": "draft",
+   "edition": "2023",
+   "dataset": [
+    {
+     "text": "Environmental Linked Features Interoperability Experiment (ELFIE)",
+     "href": "https://opengeospatial.github.io/ELFIE/"
+    }
+   ]
+  },
+  {
+   "id": "WaterQualityIE",
+   "editors": true,
+   "description": "The repository of the OGC Water Quality Interoperability Experiment, which tests the exchange of surface and groundwater quality data with OGC and W3C standards. Its SSN_SOSA folder holds worked examples that encode French water quality observations (Loire river stations, Sandre/eaufrance identifiers) with the SOSA/SSN 2023 draft, and a discussion of the gaps found.",
+   "source": [
+    "Sylvain Grellet, Kathi Schleidt, Abdelfettah Feliachi, Kyle Onda, Open Geospatial Consortium (OGC), Water Quality Interoperability Experiment; participants from BRGM and others"
+   ],
+   "last_use": "2025-07-02",
+   "repository": "opengeospatial/WaterQualityIE",
+   "commit": "2b8fd33e182c723ab8425a27bd0be586653d5391",
+   "terms": [
+    "sosa:Deployment",
+    "sosa:FeatureOfInterest",
+    "sosa:MaterialSample",
+    "sosa:Observation",
+    "sosa:ObservationCollection",
+    "sosa:ObservingProcedure",
+    "sosa:Platform",
+    "sosa:Property",
+    "sosa:Sample",
+    "sosa:Sampling",
+    "sosa:Sensor",
+    "sosa:SpatialSample",
+    "sosa:deployedOnPlatform",
+    "sosa:deployedSystem",
+    "sosa:forProperty",
+    "sosa:hasDeployment",
+    "sosa:hasFeatureOfInterest",
+    "sosa:hasMember",
+    "sosa:hasOriginalSample",
+    "sosa:hasResult",
+    "sosa:hasSimpleResult",
+    "sosa:hasUltimateFeatureOfInterest",
+    "sosa:isFeatureOfInterestOf",
+    "sosa:isResultOf",
+    "sosa:madeBySensor",
+    "sosa:madeObservation",
+    "sosa:observedProperty",
+    "sosa:observes",
+    "sosa:phenomenonTime",
+    "sosa:relatedObservation",
+    "sosa:resultQuality",
+    "sosa:resultTime",
+    "sosa:startTime",
+    "sosa:usedProcedure",
+    "ssn-system:SystemCapability",
+    "ssn-system:hasSystemCapability"
+   ],
+   "evidence": [
+    "https://github.com/opengeospatial/WaterQualityIE/blob/2b8fd33e182c723ab8425a27bd0be586653d5391/SSN_SOSA/Surfacewater/SW_ExSitu_QualityObservation/SW_DO_pH_KS.ttl",
+    "https://github.com/opengeospatial/WaterQualityIE/blob/2b8fd33e182c723ab8425a27bd0be586653d5391/SSN_SOSA/Surfacewater/SW_ExSitu_QualityObservation/SW_DO_pH_Collection_KS.ttl",
+    "https://github.com/opengeospatial/WaterQualityIE/blob/2b8fd33e182c723ab8425a27bd0be586653d5391/SSN_SOSA/Surfacewater/SW_ExSitu_QualityObservation/Aligned_NEW_SW_DO_pH_ObservingCapabilities.ttl",
+    "https://github.com/opengeospatial/WaterQualityIE/blob/2b8fd33e182c723ab8425a27bd0be586653d5391/SSN_SOSA/issues.md"
+   ],
+   "status": "draft",
+   "edition": "2023",
+   "dataset": [
+    {
+     "text": "OGC Water Quality Interoperability Experiment",
+     "href": "https://github.com/opengeospatial/WaterQualityIE"
+    }
+   ]
+  },
+  {
+   "id": "soil-observation-data-encodings",
+   "editors": false,
+   "description": "An exploration, by the Horizon Europe project SoilWise, of encodings for soil observation data from field campaigns and laboratories, following the OGC Observations, Measurements and Samples (OMS) model: CSV with CSVW metadata, RML mappings, RDF, GeoPackage, SensorThings, RO-Crate. Real soil datasets (BonaRes, Laos bulk density, Ivorian cacao, Spanish olive production...) are annotated or converted into SOSA observations, with sample code and tools.",
+   "source": [
+    "Kathi Schleidt; Paul van Genuchten; Max Vercruyssen, SoilWise project (Horizon Europe, soilwise-he)"
+   ],
+   "last_use": "2026-10-02",
+   "repository": "soilwise-he/soil-observation-data-encodings",
+   "commit": "222cd43fb09751d7fa0b0e22c77cbdaa0ee03dbb",
+   "terms": [
+    "sosa:Observation",
+    "sosa:Result",
+    "sosa:hasFeatureOfInterest",
+    "sosa:hasResult",
+    "sosa:hasSimpleResult",
+    "sosa:observedProperty",
+    "sosa:phenomenonTime",
+    "sosa:resultTime",
+    "sosa:usedProcedure"
+   ],
+   "evidence": [
+    "https://github.com/soilwise-he/soil-observation-data-encodings/blob/222cd43fb09751d7fa0b0e22c77cbdaa0ee03dbb/EXAMPLES/example1/rml/mapping.ttl",
+    "https://github.com/soilwise-he/soil-observation-data-encodings/blob/222cd43fb09751d7fa0b0e22c77cbdaa0ee03dbb/EXAMPLES/example2/rml/output.ttl",
+    "https://github.com/soilwise-he/soil-observation-data-encodings/blob/222cd43fb09751d7fa0b0e22c77cbdaa0ee03dbb/CSVW/examples/example3/data.ttl",
+    "https://github.com/soilwise-he/soil-observation-data-encodings/blob/222cd43fb09751d7fa0b0e22c77cbdaa0ee03dbb/CSVW/examples/bonares1/csv-metadata.json",
+    "https://github.com/soilwise-he/soil-observation-data-encodings/blob/222cd43fb09751d7fa0b0e22c77cbdaa0ee03dbb/CSVW/bonares.py",
+    "https://github.com/soilwise-he/soil-observation-data-encodings/blob/222cd43fb09751d7fa0b0e22c77cbdaa0ee03dbb/RDF/rdf2rdb/soil-rdf2rdb.py"
+   ],
+   "status": "draft",
+   "edition": "2023",
+   "dataset": [
+    {
+     "text": "Soil observation encodings (SoilWise)",
+     "href": "https://github.com/soilwise-he/soil-observation-data-encodings"
+    }
+   ]
+  },
+  {
+   "id": "soil-vocabs",
+   "editors": false,
+   "description": "EUSoilVoc is a SKOS vocabulary of soil properties, indicators and observation methods, co-created in the SoilWise project, with tooling to convert it to and from CSV, a REST API and a web viewer. Soil properties are typed as SOSA observable properties and methods as SOSA procedures, linked with the 2023 terms sosa:hasProcedure and sosa:isProcedureFor.",
+   "source": [
+    "Beichen Wang, Jiarong Li, Paul van Genuchten, ISRIC World Soil Information; Wageningen University & Research; SoilWise project (Horizon Europe)"
+   ],
+   "last_use": "2026-12-04",
+   "repository": "soilwise-he/soil-vocabs",
+   "commit": "c47064e6c8eca8591996a82078f685bc443d06fa",
+   "terms": [
+    "sosa:ObservableProperty",
+    "sosa:Procedure",
+    "sosa:hasProcedure",
+    "sosa:isProcedureFor"
+   ],
+   "evidence": [
+    "https://github.com/soilwise-he/soil-vocabs/blob/c47064e6c8eca8591996a82078f685bc443d06fa/SoilVoc.ttl",
+    "https://github.com/soilwise-he/soil-vocabs/blob/c47064e6c8eca8591996a82078f685bc443d06fa/ontovocabs/soil_monitoring_law/soil_monitoring_law.ttl",
+    "https://github.com/soilwise-he/soil-vocabs/blob/c47064e6c8eca8591996a82078f685bc443d06fa/ontovocabs/glosis/glosis_skos_hier/glosis_layer_horizon_skos_hierarchical_with_procedures.ttl",
+    "https://github.com/soilwise-he/soil-vocabs/blob/c47064e6c8eca8591996a82078f685bc443d06fa/scripts/restore_soilvoc_from_csv.py"
+   ],
+   "status": "draft",
+   "edition": "2023",
+   "dataset": [
+    {
+     "text": "EUSoilVoc (SoilWise soil vocabulary)",
+     "href": "https://w3id.org/eusoilvoc"
+    }
+   ]
+  },
+  {
+   "id": "wa-3d-cadastre-demo",
+   "editors": false,
+   "description": "A demonstration, built with the OGC Building Blocks template, of Western Australian 3D cadastral survey data encoded with the WA profile of the 3D CSDM, with a 3D viewer (three.js). The test data hold SOSA observation collections of survey vectors.",
+   "source": [
+    "Rob Atkinson, Andrew Hunter, Alejandro Villar, SURROUND Australia"
+   ],
+   "last_use": null,
+   "repository": "surroundaustralia/wa-3d-cadastre-demo",
+   "commit": "4ea9305ab9c5b920787c418d1c1ee270ba508797",
+   "terms": [
+    "sosa:ObservationCollection",
+    "sosa:hasFeatureOfInterest",
+    "sosa:hasMember",
+    "sosa:hasResult",
+    "sosa:madeBySensor",
+    "sosa:observedProperty",
+    "sosa:resultTime",
+    "sosa:usedProcedure"
+   ],
+   "evidence": [
+    "https://github.com/surroundaustralia/wa-3d-cadastre-demo/blob/4ea9305ab9c5b920787c418d1c1ee270ba508797/_sources/wa-3d/examples/waTestData.json",
+    "https://github.com/surroundaustralia/wa-3d-cadastre-demo/blob/4ea9305ab9c5b920787c418d1c1ee270ba508797/build/tests/demo/3dcadastre/wa-3d/3dparcel-wa-1.ttl"
+   ],
+   "status": "draft",
+   "edition": "2023",
+   "dataset": [
+    {
+     "text": "WA 3D cadastre demonstration (OGC Building Blocks)",
+     "href": "https://github.com/surroundaustralia/wa-3d-cadastre-demo"
+    }
+   ]
+  },
+  {
+   "id": "2026-FEUP-Seminars",
+   "editors": false,
+   "description": "A student project of the University of Porto that turns a CSV dataset of meteorological and oceanographic observations made aboard the Portuguese navy training ship NRP Sagres during its 2020 voyage into five-star linked data, with a Python conversion pipeline, SHACL shapes and a report.",
+   "source": [
+    "Tomás Sucena Lopes; João Dias da Silva, Faculty of Engineering, University of Porto (FEUP), MEIC Seminars course (student project)"
+   ],
+   "last_use": "2026-11-29",
+   "repository": "tomas-sucena/2026-FEUP-Seminars",
+   "commit": "04ee1e3c86fb7498c45e9eebd1244c4b0e53dcce",
+   "terms": [
+    "sosa:FeatureOfInterest",
+    "sosa:ObservableProperty",
+    "sosa:Observation",
+    "sosa:ObservationCollection",
+    "sosa:Platform",
+    "sosa:Sensor",
+    "sosa:hasFeatureOfInterest",
+    "sosa:hasMember",
+    "sosa:hasProperty",
+    "sosa:hasSimpleResult",
+    "sosa:hosts",
+    "sosa:isFeatureOfInterestOf",
+    "sosa:isHostedBy",
+    "sosa:isObservedBy",
+    "sosa:isPropertyOf",
+    "sosa:madeBySensor",
+    "sosa:observedProperty",
+    "sosa:observes",
+    "sosa:phenomenonTime"
+   ],
+   "evidence": [
+    "https://github.com/tomas-sucena/2026-FEUP-Seminars/blob/04ee1e3c86fb7498c45e9eebd1244c4b0e53dcce/data/sailmt.ttl",
+    "https://github.com/tomas-sucena/2026-FEUP-Seminars/blob/04ee1e3c86fb7498c45e9eebd1244c4b0e53dcce/src/pipeline.py",
+    "https://github.com/tomas-sucena/2026-FEUP-Seminars/blob/04ee1e3c86fb7498c45e9eebd1244c4b0e53dcce/src/shacl.ttl"
+   ],
+   "status": "draft",
+   "edition": "2023",
+   "dataset": [
+    {
+     "text": "Data Interoperability Workshop: NRP Sagres 2020 meteorological data in RDF",
+     "href": "https://github.com/tomas-sucena/2026-FEUP-Seminars"
+    }
+   ]
+  },
+  {
+   "id": "EaSyData",
+   "editors": false,
+   "description": "A SKOS thesaurus (CC0, version 1.0, 2026) that unifies the concept schemes used to fill in the metadata of EaSy Data, the French data repository for Earth sciences and environment of Data Terra: the keyword vocabulary (motsClefs), the thematic vocabulary (Voc_thematique) and the research infrastructures (InfraRecherche), under terra-vocabulary.org.",
+   "source": [
+    "Hélène Bressan (creator), Christelle Pierkot, Data Terra (French research infrastructure for Earth system data), EaSy Data repository; BRGM and CNRS"
+   ],
+   "terms": [
+    "sosa:FeatureOfInterest",
+    "sosa:ObservableProperty",
+    "sosa:Platform",
+    "sosa:Result",
+    "sosa:Sensor"
+   ],
+   "evidence": [
+    "https://terra-vocabulary.org/ncl/DataTerraRepositoryFairIncubator",
+    "https://terra-vocabulary.org/ncl/DataTerraRepositoryFairIncubator/motsClefs"
+   ],
+   "status": "draft",
+   "edition": "2023",
+   "dataset": [
+    {
+     "text": "EaSy Data thesauri (EASY_DATA_VOCAB, EASYDATA_KW)",
+     "href": "https://earthportal.eu/ontologies/EASY_DATA_VOCAB"
+    }
+   ]
+  },
+  {
+   "id": "TERN-knowledge-graph",
+   "editors": false,
+   "description": "The public SPARQL endpoint of TERN's knowledge graph of ecosystem observations (plot-based site observations such as canopy height, mean annual precipitation and temperature), described with the TERN Ontology, which specialises SOSA/SSN. Operated by TERN, Australia.",
+   "source": [
+    "TERN (Terrestrial Ecosystem Research Network, Australia's national terrestrial ecosystem research infrastructure)"
+   ],
+   "terms": [
+    "sosa:hasFeatureOfInterest",
+    "sosa:hasResult",
+    "sosa:hasSimpleResult",
+    "sosa:hosts",
+    "sosa:isHostedBy",
+    "sosa:observedProperty",
+    "ssn:deployedOnPlatform",
+    "ssn:deployedSystem",
+    "ssn:hasDeployment",
+    "ssn:implements"
+   ],
+   "evidence": [],
+   "status": "draft",
+   "edition": "2023",
+   "dataset": [
+    {
+     "text": "TERN knowledge graph (GraphDB repository knowledge_graph_core)",
+     "href": "https://graphdb.tern.org.au/repositories/knowledge_graph_core"
+    }
+   ]
+  },
+  {
+   "id": "SAWGraph",
+   "editors": true,
+   "description": "An open knowledge network for environmental health researchers, regulatory agencies and public health officials tracking PFAS and other contaminants in food and water systems (for instance the PFAS sampling data of Maine's EGAD), described with the ContaminOSO ontology, which extends SOSA.",
+   "source": [
+    "SAWGraph project, NSF Proto-OKN programme (endpoint listed in the Proto-OKN registry, sbl-sdsc/mcp-proto-okn)"
+   ],
+   "terms": [
+    "sosa:FeatureOfInterest",
+    "sosa:Observation",
+    "sosa:Procedure",
+    "sosa:Property",
+    "sosa:Result",
+    "sosa:Sample",
+    "sosa:hasResult",
+    "sosa:isSampleOf",
+    "sosa:observedProperty",
+    "sosa:resultTime",
+    "sosa:usedProcedure"
+   ],
+   "evidence": [],
+   "status": "draft",
+   "edition": "2023",
+   "dataset": [
+    {
+     "text": "SAWGraph (Safe Agricultural Products and Water Graph) knowledge graph",
+     "href": "https://apps.okn.us/sawgraph/sparql"
+    }
+   ]
+  },
+  {
+   "id": "GeoScience-FAIRification-LOD",
+   "editors": false,
+   "description": "A Python pipeline and the Linked Open Data it produces from palaeoclimate measurements: five proxy records of the EPICA Dome C ice core, speleothem isotopes of the SISAL database (365 caves) and Campanian Ignimbrite findspots; SOSA/SSN for the measurements, GeoSPARQL, PROV-O and CIDOC-CRM for the NFDI4Objects Knowledge Graph. Published on Zenodo (software, MIT licence; v0.3.2, 2026-11-24).",
+   "source": [
+    "Florian Thiery, Fiona Schenk, Research Squirrel Engineers, Mainz; Johannes Gutenberg-Universität Mainz"
+   ],
+   "terms": [
+    "sosa:ObservableProperty",
+    "sosa:Observation",
+    "sosa:Procedure",
+    "sosa:Sample",
+    "sosa:hasFeatureOfInterest",
+    "sosa:hasSimpleResult",
+    "sosa:isSampleOf",
+    "sosa:observedProperty",
+    "sosa:resultTime"
+   ],
+   "evidence": [
+    "https://github.com/Research-Squirrel-Engineers/GeoScience-FAIRification-LOD/blob/1cba0f459b340ea2a1e5d90655333e1f50814288/ontology/analysis_core.ttl",
+    "https://github.com/Research-Squirrel-Engineers/GeoScience-FAIRification-LOD/blob/1cba0f459b340ea2a1e5d90655333e1f50814288/ontology/geo_lod_core.ttl",
+    "https://github.com/Research-Squirrel-Engineers/GeoScience-FAIRification-LOD/blob/1cba0f459b340ea2a1e5d90655333e1f50814288/SISAL/rdf/sisal_ontology.ttl",
+    "https://github.com/Research-Squirrel-Engineers/GeoScience-FAIRification-LOD/blob/1cba0f459b340ea2a1e5d90655333e1f50814288/ontology/shapes/core_shapes.ttl",
+    "https://github.com/Research-Squirrel-Engineers/GeoScience-FAIRification-LOD/blob/1cba0f459b340ea2a1e5d90655333e1f50814288/docu/data/geo-lod-sample.nt",
+    "https://github.com/Research-Squirrel-Engineers/GeoScience-FAIRification-LOD/blob/1cba0f459b340ea2a1e5d90655333e1f50814288/SISAL/sisal_rdf.py"
+   ],
+   "status": "draft",
+   "edition": "2023",
+   "dataset": [
+    {
+     "text": "GeoScience-FAIRification-LOD: Palaeoclimate Data Processing Pipeline",
+     "href": "https://doi.org/10.5281/zenodo.24508223"
+    }
+   ]
+  },
+  {
+   "id": "AD4GD-data",
+   "editors": false,
+   "description": "Linked data of the AD4GD project in the FOODIE cloud triple store: 8 named graphs with 2870764 observations typed sosa:Observation (graph IRIs under http://w3id.org/ad4gd/).",
+   "source": [
+    "AD4GD project; published in FOODIE cloud (Plan4All)"
+   ],
+   "terms": [
+    "sosa:FeatureOfInterest",
+    "sosa:ObservableProperty",
+    "sosa:Observation",
+    "sosa:ObservationCollection",
+    "sosa:Procedure",
+    "sosa:Result",
+    "sosa:Sensor",
+    "sosa:hasFeatureOfInterest",
+    "sosa:hasMember",
+    "sosa:hasResult",
+    "sosa:hasSimpleResult",
+    "sosa:hasUltimateFeatureOfInterest",
+    "sosa:madeBySensor",
+    "sosa:observedProperty",
+    "sosa:phenomenonTime",
+    "sosa:resultTime",
+    "sosa:usedProcedure"
+   ],
+   "evidence": [],
+   "status": "draft",
+   "edition": "2023",
+   "dataset": [
+    {
+     "text": "AD4GD pilot data (All Data for Green Deal): water, air quality, weather, biodiversity",
+     "href": "https://www.foodie-cloud.org/sparql"
+    }
+   ]
+  },
+  {
+   "id": "ILIAD-data",
+   "editors": false,
+   "description": "Linked data of the ILIAD project in the FOODIE cloud triple store: 10 named graphs with 2893728 observations typed sosa:Observation (graph IRIs under https://w3id.org/iliad/, http://w3id.org/iliad/).",
+   "source": [
+    "ILIAD project; published in FOODIE cloud (Plan4All)"
+   ],
+   "terms": [
+    "sosa:FeatureOfInterest",
+    "sosa:ObservableProperty",
+    "sosa:Observation",
+    "sosa:ObservationCollection",
+    "sosa:Procedure",
+    "sosa:Result",
+    "sosa:Sensor",
+    "sosa:hasFeatureOfInterest",
+    "sosa:hasMember",
+    "sosa:hasResult",
+    "sosa:hasSimpleResult",
+    "sosa:madeBySensor",
+    "sosa:observedProperty",
+    "sosa:phenomenonTime",
+    "sosa:resultTime",
+    "sosa:usedProcedure"
+   ],
+   "evidence": [],
+   "status": "draft",
+   "edition": "2023",
+   "dataset": [
+    {
+     "text": "ILIAD ocean twin data: SINTEF ocean sensors and pilot samples",
+     "href": "https://www.foodie-cloud.org/sparql"
+    }
+   ]
+  },
+  {
+   "id": "STARGATE-data",
+   "editors": false,
+   "description": "Linked data of the STARGATE project in the FOODIE cloud triple store: 1 named graphs with 25340 observations typed sosa:Observation (graph IRIs under http://w3id.org/stargate/).",
+   "source": [
+    "STARGATE project; published in FOODIE cloud (Plan4All)"
+   ],
+   "terms": [
+    "sosa:FeatureOfInterest",
+    "sosa:ObservableProperty",
+    "sosa:Observation",
+    "sosa:ObservationCollection",
+    "sosa:Sensor",
+    "sosa:hasFeatureOfInterest",
+    "sosa:hasMember",
+    "sosa:hasSimpleResult",
+    "sosa:madeBySensor",
+    "sosa:observedProperty",
+    "sosa:phenomenonTime",
+    "sosa:resultTime"
+   ],
+   "evidence": [],
+   "status": "draft",
+   "edition": "2023",
+   "dataset": [
+    {
+     "text": "STARGATE project data",
+     "href": "https://www.foodie-cloud.org/sparql"
+    }
+   ]
+  },
+  {
+   "id": "PoliRuralPlus-data",
+   "editors": false,
+   "description": "Linked data of the PoliRuralPlus project in the FOODIE cloud triple store: 1 named graphs with 1067 observations typed sosa:Observation (graph IRIs under https://w3id.org/poliruralplus/).",
+   "source": [
+    "PoliRuralPlus project; published in FOODIE cloud (Plan4All)"
+   ],
+   "terms": [
+    "sosa:FeatureOfInterest",
+    "sosa:ObservableProperty",
+    "sosa:Observation",
+    "sosa:ObservationCollection",
+    "sosa:Result",
+    "sosa:Sensor",
+    "sosa:hasFeatureOfInterest",
+    "sosa:hasMember",
+    "sosa:hasResult",
+    "sosa:madeBySensor",
+    "sosa:observedProperty",
+    "sosa:phenomenonTime",
+    "sosa:resultTime"
+   ],
+   "evidence": [],
+   "status": "draft",
+   "edition": "2023",
+   "dataset": [
+    {
+     "text": "PoliRuralPlus measurements",
+     "href": "https://www.foodie-cloud.org/sparql"
+    }
+   ]
+  },
+  {
+   "id": "DataMITE-data",
+   "editors": false,
+   "description": "Linked data of the DataMITE project in the FOODIE cloud triple store: 1 named graphs with 4 observations typed sosa:Observation (graph IRIs under https://w3id.org/datamite/).",
+   "source": [
+    "DataMITE project; published in FOODIE cloud (Plan4All)"
+   ],
+   "terms": [
+    "sosa:FeatureOfInterest",
+    "sosa:Observation",
+    "sosa:ObservationCollection",
+    "sosa:Result",
+    "sosa:Sensor",
+    "sosa:hasFeatureOfInterest",
+    "sosa:hasMember",
+    "sosa:hasResult",
+    "sosa:hasUltimateFeatureOfInterest",
+    "sosa:madeBySensor",
+    "sosa:observedProperty",
+    "sosa:phenomenonTime",
+    "sosa:resultTime"
+   ],
+   "evidence": [],
+   "status": "draft",
+   "edition": "2023",
+   "dataset": [
+    {
+     "text": "DataMITE pilot data (pests)",
+     "href": "https://www.foodie-cloud.org/sparql"
+    }
+   ]
+  },
+  {
+   "id": "GloSIS-data",
+   "editors": true,
+   "description": "Linked data of the GloSIS project in the FOODIE cloud triple store: 2 named graphs with 21861 observations typed sosa:Observation (graph IRIs under http://w3id.org/glosis/).",
+   "source": [
+    "GloSIS project; published in FOODIE cloud (Plan4All)"
+   ],
+   "terms": [
+    "sosa:ObservableProperty",
+    "sosa:Observation",
+    "sosa:Sensor",
+    "sosa:hasFeatureOfInterest",
+    "sosa:hasResult",
+    "sosa:hasSimpleResult",
+    "sosa:madeBySensor",
+    "sosa:observedProperty",
+    "sosa:phenomenonTime",
+    "sosa:resultTime",
+    "sosa:usedProcedure"
+   ],
+   "evidence": [],
+   "status": "draft",
+   "edition": "2023",
+   "dataset": [
+    {
+     "text": "GloSIS LUCAS topsoil data",
+     "href": "https://www.foodie-cloud.org/sparql"
     }
    ]
   }
