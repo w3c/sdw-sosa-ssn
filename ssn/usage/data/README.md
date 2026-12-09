@@ -21,7 +21,8 @@ contributions and the "Implementations wanted" notes are ReSpec editor's notes
   instance `software.json` produced by the
   [sosa-usage-oss](https://github.com/maximelefrancois86/sosa-usage-oss) project. Its
   entries carry the terms they use, and the generator adds them to the rows of the term
-  usage table. Entries with `"status": "draft"` are shown only with `--include-drafts`.
+  usage table. Entries with `"status": "draft"` are shown marked "(draft)", with an editor's note,
+  until their maintainers confirm them; `--checked-only` leaves them out.
 
 ## Inline content
 
@@ -81,7 +82,7 @@ call for implementations.
      "commit": "6ad75aa…",
      "terms": ["sosa:Sensor", "sosa:ObservingProcedure"],
      "evidence": ["https://github.com/…/blob/<commit>/<path>"],
-     "status": "draft"}                        // "draft" until the editors check it
+     "status": "draft"}                        // "draft" until its maintainers confirm it
   ],
   "datasets": [ … same fields as in report.json, plus "terms", "status" … ],
   "ontologies": [ … ]

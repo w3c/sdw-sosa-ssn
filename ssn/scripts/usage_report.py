@@ -7,13 +7,14 @@ Inputs, in ssn/usage/:
 - data/report.json: the datasets, ontologies, standards and term usage, maintained by hand;
 - data/*.json other than report.json: generated contributions (for instance software.json,
   produced by the sosa-usage-oss project), with the same kinds of entries plus `software`.
-  Entries with `"status": "draft"` are left out unless --include-drafts is given.
+  Entries with `"status": "draft"` (not yet confirmed by their maintainers) are shown, marked
+  "(draft)" with an editor's note, unless --checked-only is given.
 
 The output is static HTML for ReSpec: no script fills the tables in the browser.
 
 Usage:
   python3 ssn/scripts/usage_report.py                    # rebuild ssn/usage/index.html
-  python3 ssn/scripts/usage_report.py --include-drafts -o ssn/usage/preview.html
+  python3 ssn/scripts/usage_report.py --checked-only -o ssn/usage/checked.html
   python3 ssn/scripts/usage_report.py --check            # list inconsistencies, write nothing
 Standard library only.
 """
@@ -48,7 +49,7 @@ CAPTIONS = {
 
 # --------------------------------------------------------------------------- data
 
-def load(data_dir: Path, include_drafts: bool) -> dict:
+def load(data_dir: Path, checked_only: bool) -> dict:
     report = json.loads((data_dir / "report.json").read_text(encoding="utf-8"))
     data = {"datasets": report.get("datasets", []), "ontologies": report.get("ontologies", []),
             "standards": report.get("standards", []), "software": [],
@@ -60,10 +61,10 @@ def load(data_dir: Path, include_drafts: bool) -> dict:
         data["contributions"].append({"file": f.name, **{k: extra.get(k) for k in ("generated_by", "date")}})
         for kind in ("datasets", "ontologies", "standards", "software"):
             for e in extra.get(kind, []):
-                if e.get("status") == "draft" and not include_drafts:
+                if e.get("status") == "draft" and checked_only:
                     continue
-                data[kind].append({**e, "_from": f.name})
-    if not include_drafts:
+                data[kind].append({**e, "_from": f.name, "_draft": e.get("status") == "draft"})
+    if checked_only:
         data["standards"] = [s for s in data["standards"] if s.get("status") != "draft"]
     return data
 
@@ -138,6 +139,28 @@ def star(e: dict) -> str:
     return "*" if e.get("editors") else ""
 
 
+def entry_id(kind: str, e: dict) -> str:
+    """The id of the row of a generated entry, for links from elsewhere (an issue, a review)."""
+    return f"{kind}-" + re.sub(r"[^A-Za-z0-9_-]+", "-", e["id"]).strip("-")
+
+
+def label(kind: str, e: dict) -> str:
+    text = inline(e["label"]) if "label" in e else esc(e["id"])
+    return text + star(e) + (" (draft)" if e.get("_draft") else "")
+
+
+def drafts_note(entries: list) -> str:
+    if not any(e.get("_draft") for e in entries):
+        return ""
+    return ("""<div class="ednote" title="Draft entries">
+        Entries marked "(draft)" were found by a review of open-source repositories and are pending
+        confirmation by their maintainers: their description and the names of their authors may change,
+        and an entry is removed at its maintainers' request. Their evidence is already counted in
+        <a href="#term-usage"></a>.
+      </div>
+      """)
+
+
 def table(tid: str, headers: list, rows: list) -> str:
     """rows: a list of cells, a (row id, cells) pair, or a ready-made <tr> string."""
     head = "".join(f"\n            <th>{h}</th>" for h in headers)
@@ -157,16 +180,15 @@ def table(tid: str, headers: list, rows: list) -> str:
 def entry_table(tid: str, entries: list, kind: str, source: bool) -> str:
     rows = []
     for e in entries:
-        label = inline(e["label"]) if "label" in e else esc(e["id"])
         main = inline(e.get(kind, []))
         if e.get("description"):
             main += f"<br>{esc(e['description'])}"
-        r = [label + star(e), main]
+        r = [label(kind, e), main]
         if source:
             r.append(inline(e.get("source", [])))
-        rows.append(r)
+        rows.append((entry_id(kind, e), r) if "_from" in e else r)
     headers = ["Identifier", kind.capitalize()] + (["Source"] if source else [])
-    return table(tid, headers, rows)
+    return drafts_note(entries) + table(tid, headers, rows)
 
 
 def software_section(entries: list) -> str:
@@ -177,7 +199,8 @@ def software_section(entries: list) -> str:
         main = f'<a href="{html.escape(e["url"])}">{esc(e["name"])}</a>'
         if e.get("description"):
             main += f"<br>{esc(e['description'])}"
-        rows.append([esc(e["id"]) + star(e), main, inline(e.get("source", [])), esc(e.get("last_use") or "")])
+        rows.append((entry_id("software", e),
+                     [label("software", e), main, inline(e.get("source", [])), esc(e.get("last_use") or "")]))
     return f"""<section id="software">
       <h2>Software</h2>
       <p>
@@ -186,7 +209,7 @@ def software_section(entries: list) -> str:
         at the commit given in the data, and checked by hand. An asterisk marks software maintained by an
         editor of the ontology or by their organisation.
       </p>
-      {table("software-table", ["Identifier", "Software", "Source", "Last commit on the files that use the terms"], rows)}
+      {drafts_note(entries)}{table("software-table", ["Identifier", "Software", "Source", "Last commit on the files that use the terms"], rows)}
     </section>
 """
 
@@ -401,10 +424,10 @@ def main() -> None:
     ap.add_argument("--data", type=Path, default=USAGE / "data")
     ap.add_argument("--template", type=Path, default=USAGE / "template.html")
     ap.add_argument("-o", "--output", type=Path, default=USAGE / "index.html")
-    ap.add_argument("--include-drafts", action="store_true", help="also show entries with status draft")
+    ap.add_argument("--checked-only", action="store_true", help="leave out the entries with status draft")
     ap.add_argument("--check", action="store_true", help="list inconsistencies of the data and write nothing")
     args = ap.parse_args()
-    data = load(args.data, args.include_drafts)
+    data = load(args.data, args.checked_only)
     if args.check:
         issues = check(data)
         print("\n".join(f"- {i}" for i in issues) or "no issue")
